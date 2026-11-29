@@ -205,10 +205,61 @@ $cp$
 ),
 (
   '00000000-0000-0000-0003-000000000005', '00000000-0000-0000-0000-000000000001',
-  'Praise', null, null, 5, '🙌 02 · Wonder & Worship',
+  'Praise', null, 'A', 5, '🙌 02 · Wonder & Worship',
 $cp${title: Praise}
+{key: A}
 
-{comment: Lyrics and chords to be added by an admin (licensed song).}
+{start_of_verse: Intro}
+[A]Let everything that has breath
+Praise the Lord
+Praise the Lord
+{end_of_verse}
+
+{start_of_verse: Verse 1}
+I'll [A]praise in the valley
+[D]Praise on the [A]mountain
+I'll [E]praise when I'm sure
+[D]Praise when I'm [A]doubting
+I'll [A]praise when outnumbered
+[D]Praise when sur[A]rounded
+'Cause [E]praise is the [D]waters
+My enemies [A]drown in
+{end_of_verse}
+
+{start_of_verse: Pre-Chorus}
+As [E]long as I'm breathing
+[D]I've got a reason to
+{end_of_verse}
+
+{start_of_chorus: Chorus}
+[F#m]Pra-[D]ise the [A]Lord oh my [E]soul
+[F#m]Pra-[D]ise the [A]Lord oh my [E]soul
+[F#m]I won't be quiet
+[D]My God is alive
+[A]How could I [E]keep it inside
+{end_of_chorus}
+
+{start_of_verse: Verse 2}
+I'll [A]praise when I feel it
+I'll [D]praise when I [A]don't
+I'll [E]praise 'cause I [D]know
+You're still in con[A]trol
+'Cause my [A]praise is a weapon
+It's [D]more than a [A]sound
+My [E]praise is the [D]shout
+That brings Jericho [A]down
+{end_of_verse}
+
+{start_of_bridge: Bridge}
+I'll [A]praise 'cause You're sovereign
+[Bm]Praise 'cause You reign
+[C#m]Praise 'cause You rose
+And de[D]feated the grave
+I'll [A]praise 'cause You're faithful
+[Bm]Praise 'cause You're true
+[C#m]Praise 'cause there's nobody
+[D]Greater than You
+{end_of_bridge}
 $cp$
 ),
 (
