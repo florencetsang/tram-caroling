@@ -251,13 +251,37 @@ Christ the [C]Lord, the [F]newborn [C]King.
     id: sid(4),
     title: '愛是不保留',
     author: null,
-    song_key: null,
+    song_key: 'F',
     score_url: null,
     sort_order: 4,
     session: '🎄 01 · Christmas Joy',
     chordpro: `{title: 愛是不保留}
+{key: F}
 
-{comment: Lyrics and chords to be added by an admin (licensed song).}
+{start_of_verse: Verse 1}
+常[F]聽說世界[Am]愛沒長久
+[Bb]哪裡有愛[Csus4]無盡[C]頭
+塵[Bb]俗的愛[C]只在乎[A7]曾擁[Dm]有
+[Bb]一刻燦爛[C]便要走
+{end_of_verse}
+
+{start_of_verse: Verse 2}
+而[F]我卻確信[Am]愛是恆久
+[Bb]碰到了你[C]已無別求
+無[Bb]從解釋[C]不可說[A7]明的[Dm]愛
+[Bb]千秋過[Gm7]後仍長[Csus4]存不[C]朽
+{end_of_verse}
+
+{start_of_chorus: Chorus}
+誰人[F]受痛苦[C]被懸掛[Dm]在木頭
+[Bb]至高的[F]愛盡見[Gm]於刺穿[C7]的手
+[Bb]看血在[C]流反映[Am]愛沒保[Dm]留
+持續[Bb]不死的[Bbm]愛到萬[Csus4]世不[C]休
+惟求[F]奉上生[C/E]命全歸[Dm]主所有
+[Bb]要將一[F]切盡獻[Gm]於我主[C7]的手
+[Bb]我已決[C]定今生[Am]再沒所[Dm]求
+惟望得[Bb]主稱讚[C]已足[F]夠
+{end_of_chorus}
 `,
   },
   {
