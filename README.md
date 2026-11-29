@@ -11,7 +11,7 @@ carols and praying for each district they pass.
 | **Route** (`/ride`) | Leaflet + OpenStreetMap map of the tram line, split into districts. Each phone uses its own GPS, snaps to the tram line and shows the **current district and its prayer items**, plus a preview of the next one. A host "district override" wins over GPS. A **Simulate** mode lets you scrub/play along the route for testing. |
 | **Songs** | Song list and song pages with lyrics + chords (ChordPro), show/hide chords, transpose, adjustable text size and optional score (PDF/image). The **current song and section** chosen by the host is pinned in a live banner on every screen and highlighted in the lyrics. |
 | **People** | Participant list (signed-in users only) and profile pages (gender, ideal day off, MBTI, opt-in social links). Shows your prayer partner once the session has started. |
-| **Me** | Sign in with a personal **sign-in ID** (e.g. `ABCD-EFGH`, sent to each participant before the event) and profile editing: name, photo, church/group, gender, ideal day off, MBTI, bio, social accounts, visibility, plus your private prayer-partner card (conversation starter + prayer request). |
+| **Me** | Sign in with a personal **sign-in ID** (e.g. `ABCD-EFGH`, sent to each participant before the event) and profile editing: name, photo, church/group, gender, MBTI, bio, social accounts, visibility (ideal day off is shown read-only from the registration form), plus your private prayer-partner card (conversation starter + prayer request). |
 | **Admin** | Host controls (visible to admins): set current song + section, override the district for everyone, broadcast an announcement; import form responses (.xlsx/.csv) or add participants manually, copy/download sign-in IDs; pair prayer partners and **start the prayer partner session**. |
 
 Also: dark mode, large readable text, "Keep screen on" (Screen Wake Lock), installable PWA with a
@@ -71,7 +71,8 @@ and host changes sync live between tabs of the same browser (open `/admin` in on
 6. Sign in on **Me** with a host's ID, open **Admin**, and upload the Google Form responses (.xlsx or .csv
    export). Each participant gets a profile pre-filled from *Your name*, *Gender*, *ideal day off*, *MBTI* and
    their prayer-partner answers, plus a unique sign-in ID to send them. Re-upload the latest file any time:
-   responses already imported are skipped, and a response whose name matches a participant without form
+   responses already imported are skipped (except *ideal day off*, which is re-synced from the file — participants
+   can't edit it), and a response whose name matches a participant without form
    data (e.g. a host) fills in that profile.
 
 ### Data model
