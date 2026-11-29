@@ -114,10 +114,23 @@ $cp$
 ),
 (
   '00000000-0000-0000-0003-000000000002', '00000000-0000-0000-0000-000000000001',
-  '我要全心讚美', null, null, 2, '🎄 01 · Christmas Joy',
+  '我要全心讚美', null, 'F', 2, '🎄 01 · Christmas Joy',
 $cp${title: 我要全心讚美}
+{key: F}
 
-{comment: Lyrics and chords to be added by an admin (licensed song).}
+{start_of_verse: Verse}
+[F]全心感謝，[F/A]全心讚美，[Bbmaj7]進入祢的院。
+[Gm]全心頌讚，[Gm/F]獻上為祭，[Bb/C]是嘴唇的果[C7]子。
+[F]在祢裡面，[F/A]一無罣慮，[Bbmaj7]喜樂滿溢。
+[Gm]常常感謝，[Gm/F]不住禱告，[Bb/C]盼望在於[C7]祢。
+{end_of_verse}
+
+{start_of_chorus: Chorus}
+我要[F]全心讚美，[C/E]跳舞頌揚祢[Dm]名，
+在[Bb]祢殿中[Gm]一日勝過[Bb/C]在世上千[C]日；
+我要[F]全心讚美，[C/E]讚美還要[Dm]讚美不停，
+義人棚裡～歡呼聲永不[F]息～。
+{end_of_chorus}
 $cp$
 ),
 (
