@@ -335,10 +335,53 @@ $cp$
 ),
 (
   '00000000-0000-0000-0003-000000000008', '00000000-0000-0000-0000-000000000001',
-  'Holy Forever', null, null, 8, '🙌 02 · Wonder & Worship',
+  'Holy Forever', null, 'G', 8, '🙌 02 · Wonder & Worship',
 $cp${title: Holy Forever}
+{key: G}
 
-{comment: Lyrics and chords to be added by an admin (licensed song).}
+{start_of_verse: Verse 1}
+[G]A thousand generations
+[C]Falling down in [G]worship
+To [Em]sing the song of [D]ages to the [C]Lamb
+And [G]all who've gone before us and
+[C]All who will be[G]lieve
+Will [Em]sing the song of [D]ages to the [C]Lamb
+{end_of_verse}
+
+{start_of_verse: Pre-chorus}
+Your [C]name is the highest
+Your [D]name is the greatest
+Your [Em]name stands above them [C]all
+All [C]thrones and dominions
+All [D]powers and positions
+Your [Em]name stands above them [Am]all
+{end_of_verse}
+
+{start_of_chorus}
+And the angels [C]cry, [D]Holy
+All creation [G]cries, [Em]Holy
+You are lifted [Am]high, [D]Holy
+Holy for[G]ever
+Hear your people [C]sing, [D]Holy
+To the King of [G]Kings, [Em]Holy
+You will always [Am]be, [D]Holy
+Holy for[G]ever
+{end_of_chorus}
+
+{start_of_verse: Verse 2}
+[G]If you've been forgiven and
+[C]If you've been re[G]deemed
+[Em]Sing the song for[D]ever to the [C]Lamb
+[G]If you walk in freedom and
+[C]If you bear His [G]name
+[Em]Sing the song for[D]ever to the [C]Lamb
+We'll [Em]sing the song for[D]ever and a[C]men
+{end_of_verse}
+
+{start_of_verse: Tag}
+You will always [Am]be, [D]Holy
+Holy for[G]ever
+{end_of_verse}
 $cp$
 ),
 (
