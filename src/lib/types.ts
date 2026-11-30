@@ -27,7 +27,11 @@ export interface District {
   /** Point where this district's stretch of the tram line begins. */
   start_lat: number;
   start_lng: number;
+  /** Heading for the local story; the story itself is `description`. */
+  story_title: string | null;
   description: string | null;
+  source_label: string | null;
+  source_url: string | null;
   prayer_items: PrayerItem[];
 }
 

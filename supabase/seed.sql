@@ -6,20 +6,25 @@ insert into public.events (id, name, starts_at) values
 on conflict (id) do update set name = excluded.name, starts_at = excluded.starts_at;
 
 -- Route: Whitty Street Tram Depot -> Causeway Bay -> Happy Valley loop -> back to Whitty Street.
-insert into public.districts (id, event_id, name, name_zh, description, sort_order, start_lat, start_lng) values
-  ('00000000-0000-0000-0001-000000000001', '00000000-0000-0000-0000-000000000001', 'Whitty Street & Sai Ying Pun', '屈地街・西營盤', 'Setting off from the Whitty Street Tram Depot through old streets and dried seafood shops.', 1, 22.2866, 114.1365),
-  ('00000000-0000-0000-0001-000000000002', '00000000-0000-0000-0000-000000000001', 'Sheung Wan', '上環', 'Western Market, ferry piers and traditional trades.', 2, 22.2872, 114.147),
-  ('00000000-0000-0000-0001-000000000003', '00000000-0000-0000-0000-000000000001', 'Central', '中環', 'The financial heart of the city.', 3, 22.284, 114.1565),
-  ('00000000-0000-0000-0001-000000000004', '00000000-0000-0000-0000-000000000001', 'Admiralty', '金鐘', 'Government offices and the courts.', 4, 22.2795, 114.163),
-  ('00000000-0000-0000-0001-000000000005', '00000000-0000-0000-0000-000000000001', 'Wan Chai', '灣仔', 'Busy markets, nightlife and old tenement streets.', 5, 22.2772, 114.169),
-  ('00000000-0000-0000-0001-000000000006', '00000000-0000-0000-0000-000000000001', 'Causeway Bay', '銅鑼灣', 'Shopping crowds around Yee Wo Street and Times Square.', 6, 22.2794, 114.1804),
-  ('00000000-0000-0000-0001-000000000007', '00000000-0000-0000-0000-000000000001', 'Happy Valley', '跑馬地', 'Round the racecourse loop, past the hospitals and the old cemeteries.', 7, 22.2775, 114.1818),
-  ('00000000-0000-0000-0001-000000000008', '00000000-0000-0000-0000-000000000001', 'Wan Chai (return)', '灣仔（回程）', 'Heading back west along Hennessy Road.', 8, 22.2794, 114.1804),
-  ('00000000-0000-0000-0001-000000000009', '00000000-0000-0000-0000-000000000001', 'Admiralty & Central (return)', '金鐘・中環（回程）', 'Back through the city centre.', 9, 22.2774, 114.1671),
-  ('00000000-0000-0000-0001-000000000010', '00000000-0000-0000-0000-000000000001', 'Sheung Wan & Sai Ying Pun (return)', '上環・西營盤（回程）', 'The last stretch home to the Whitty Street Tram Depot.', 10, 22.2851, 114.1555)
+insert into public.districts (id, event_id, name, name_zh, story_title, description, source_label, source_url, sort_order, start_lat, start_lng) values
+  ('00000000-0000-0000-0001-000000000001', '00000000-0000-0000-0000-000000000001', 'Shek Tong Tsui', '石塘咀', 'Someone to turn to', 'A meal, a place to wash and dependable company all matter to everyday life. On Fung Mat Road, Saint Barnabas’ Society and Home offers practical support and outreach. Nearby elderly services also help people manage daily life at home. Both are reminders of the difference steady, personal care can make.', 'Saint Barnabas'' Society and Home', 'https://sbsh.org.hk/en/our-service/', 1, 22.2866, 114.1365),
+  ('00000000-0000-0000-0001-000000000002', '00000000-0000-0000-0000-000000000001', 'Sai Ying Pun', '西營盤', 'Room for everyday life', 'Homework, dinner, laundry: ordinary parts of an evening, each needing space. Sai Ying Pun’s community living room offers shared kitchen, study and laundry facilities for eligible subdivided-flat households across Central and Western District. These shared spaces can ease daily routines and give neighbours opportunities to know one another.', 'swd.gov.hk', 'https://www.swd.gov.hk/storage/asset/section/575/tc/CLR/CLR_Programme_Brief_c_SYP_202602.pdf', 2, 22.2866, 114.142),
+  ('00000000-0000-0000-0001-000000000003', '00000000-0000-0000-0000-000000000001', 'Sheung Wan', '上環', 'The people behind a familiar shop', 'A familiar shop carries years of skill, regular customers and relationships built over time. Major repairs at Western Market began in November 2025, following plans to relocate its fabric traders. Changes to a place also shape the working lives connected to it, including decisions about continuing a business or moving on.', 'URA', 'https://www.ura.org.hk/en/project/heritage-preservation-and-revitalisation/western-market', 3, 22.2872, 114.147),
+  ('00000000-0000-0000-0001-000000000004', '00000000-0000-0000-0000-000000000001', 'Central', '中環', 'The lives behind the work', 'Central’s working life includes boardrooms, shop counters and the households supported by domestic workers. At St John’s Cathedral, Sunday advice grew into HELP for Domestic Workers. That local history points towards a shared concern across different kinds of work: being treated fairly, acting with integrity and having room for life beyond the job.', 'HELP for Domestic Workers', 'https://helpfordomesticworkers.org/about-help-for-domestic-workers/', 4, 22.284, 114.1565),
+  ('00000000-0000-0000-0001-000000000005', '00000000-0000-0000-0000-000000000001', 'Admiralty', '金鐘', 'Decisions that reach into daily life', 'At the High Court on Queensway, a resource centre helps people without lawyers understand forms and procedures in specified civil cases. Nearby, Tamar is home to government offices. Across both settings, people depend on decisions being made with integrity and on information being communicated clearly and patiently.', 'RC Service', 'https://rcul.judiciary.hk/rc/eng/servicePro.jsp', 5, 22.2795, 114.163),
+  ('00000000-0000-0000-0001-000000000006', '00000000-0000-0000-0000-000000000001', 'Wan Chai', '灣仔', 'Help within reach', 'Finding help can involve knowing whom to ask, having time to get there and understanding the information provided. Wan Chai’s community services include support for carers and assistance for ethnic-minority neighbours. A useful referral, a clear explanation or help arranging care can make the next step easier.', 'had.gov.hk', 'https://www.had.gov.hk/rru/tc_chi/programmes/support_service_centres.htm', 6, 22.2772, 114.169),
+  ('00000000-0000-0000-0001-000000000007', '00000000-0000-0000-0000-000000000001', 'Causeway Bay', '銅鑼灣', 'Everyday life behind the busy streets', 'Behind Causeway Bay’s familiar shopping streets are homes, schools and places of care. At 66 Leighton Road, Po Leung Kuk provides residential care for children. Their everyday needs include what helps any child grow: security, dependable adults, friendship and room to play.', '社會福利署', 'https://www.swd.gov.hk/tc/pubsvc/district/ewc/infobook1/', 7, 22.2794, 114.1804),
+  ('00000000-0000-0000-0001-000000000008', '00000000-0000-0000-0000-000000000001', 'Happy Valley', '跑馬地', 'People to stand beside', 'Hong Kong Sanatorium & Hospital on Village Road gives us a local reason to remember people facing illness and those caring for them. Waiting for answers, receiving treatment or supporting someone through a difficult period can involve practical needs as well as emotional ones. Steady companionship matters alongside professional care.', 'HKSH', 'https://www.hksh.com/location/happy-valley', 8, 22.2775, 114.1818)
 on conflict (id) do update set
-  name = excluded.name, name_zh = excluded.name_zh, description = excluded.description,
+  name = excluded.name, name_zh = excluded.name_zh, story_title = excluded.story_title, description = excluded.description,
+  source_label = excluded.source_label, source_url = excluded.source_url,
   sort_order = excluded.sort_order, start_lat = excluded.start_lat, start_lng = excluded.start_lng;
+
+-- Remove districts dropped from the route.
+delete from public.prayer_items where district_id in (
+  select id from public.districts where event_id = '00000000-0000-0000-0000-000000000001' and sort_order > 8
+);
+delete from public.districts where event_id = '00000000-0000-0000-0000-000000000001' and sort_order > 8;
 
 -- Remove prayer items dropped from the route.
 delete from public.prayer_items where district_id in (
@@ -27,12 +32,10 @@ delete from public.prayer_items where district_id in (
 ) and id not in (
   '00000000-0000-0000-0002-000000000011',
   '00000000-0000-0000-0002-000000000012',
-  '00000000-0000-0000-0002-000000000013',
   '00000000-0000-0000-0002-000000000021',
   '00000000-0000-0000-0002-000000000022',
   '00000000-0000-0000-0002-000000000031',
   '00000000-0000-0000-0002-000000000032',
-  '00000000-0000-0000-0002-000000000033',
   '00000000-0000-0000-0002-000000000041',
   '00000000-0000-0000-0002-000000000042',
   '00000000-0000-0000-0002-000000000051',
@@ -41,45 +44,27 @@ delete from public.prayer_items where district_id in (
   '00000000-0000-0000-0002-000000000062',
   '00000000-0000-0000-0002-000000000071',
   '00000000-0000-0000-0002-000000000072',
-  '00000000-0000-0000-0002-000000000073',
   '00000000-0000-0000-0002-000000000081',
-  '00000000-0000-0000-0002-000000000082',
-  '00000000-0000-0000-0002-000000000083',
-  '00000000-0000-0000-0002-000000000091',
-  '00000000-0000-0000-0002-000000000092',
-  '00000000-0000-0000-0002-000000000093',
-  '00000000-0000-0000-0002-000000000101',
-  '00000000-0000-0000-0002-000000000102',
-  '00000000-0000-0000-0002-000000000103'
+  '00000000-0000-0000-0002-000000000082'
 );
 
 insert into public.prayer_items (id, district_id, title, body, sort_order) values
-  ('00000000-0000-0000-0002-000000000011', '00000000-0000-0000-0001-000000000001', 'Elderly living alone', 'For older neighbours in walk-up flats — for companionship, health and people who visit them.', 1),
-  ('00000000-0000-0000-0002-000000000012', '00000000-0000-0000-0001-000000000001', 'Local shop owners', 'For family businesses facing high rents — provision and perseverance.', 2),
-  ('00000000-0000-0000-0002-000000000013', '00000000-0000-0000-0001-000000000001', 'University students', 'For HKU students living nearby: wisdom in study, healthy friendships and hope for the future.', 3),
-  ('00000000-0000-0000-0002-000000000021', '00000000-0000-0000-0001-000000000002', 'Workers at the ferry piers', 'For those who travel and work around the Macau Ferry Terminal — safety and rest.', 1),
-  ('00000000-0000-0000-0002-000000000022', '00000000-0000-0000-0001-000000000002', 'Seekers of peace', 'That people searching for meaning in this historic district would find true peace.', 2),
-  ('00000000-0000-0000-0002-000000000031', '00000000-0000-0000-0001-000000000003', 'Business and finance', 'For integrity, generosity and rest for people working long hours in offices and banks.', 1),
-  ('00000000-0000-0000-0002-000000000032', '00000000-0000-0000-0001-000000000003', 'Domestic helpers', 'For the domestic workers who gather here on Sundays — encouragement, fair treatment and strong community.', 2),
-  ('00000000-0000-0000-0002-000000000033', '00000000-0000-0000-0001-000000000003', 'Churches in Central', 'For congregations serving the city centre to be salt and light.', 3),
-  ('00000000-0000-0000-0002-000000000041', '00000000-0000-0000-0001-000000000004', 'Leaders and officials', 'For wisdom, justice and compassion for those who govern and serve the public.', 1),
-  ('00000000-0000-0000-0002-000000000042', '00000000-0000-0000-0001-000000000004', 'Courts and lawyers', 'For truth and fairness in the courts nearby.', 2),
-  ('00000000-0000-0000-0002-000000000051', '00000000-0000-0000-0001-000000000005', 'The vulnerable', 'For people caught in addiction, exploitation or poverty — protection, freedom and restoration.', 1),
-  ('00000000-0000-0000-0002-000000000052', '00000000-0000-0000-0001-000000000005', 'Street markets', 'For hawkers and market workers on Tai Yuen Street and Cross Street.', 2),
-  ('00000000-0000-0000-0002-000000000061', '00000000-0000-0000-0001-000000000006', 'Young people', 'For teenagers and young adults who hang out here — identity, purpose and healthy hope.', 1),
-  ('00000000-0000-0000-0002-000000000062', '00000000-0000-0000-0001-000000000006', 'Retail workers', 'For shop staff working long holiday hours — patience, kindness from customers and rest.', 2),
-  ('00000000-0000-0000-0002-000000000071', '00000000-0000-0000-0001-000000000007', 'Freedom from gambling', 'For people and families harmed by gambling — freedom, healing and real hope.', 1),
-  ('00000000-0000-0000-0002-000000000072', '00000000-0000-0000-0001-000000000007', 'Hospitals and carers', 'For patients, doctors and nurses in the hospitals nearby — comfort, skill and strength.', 2),
-  ('00000000-0000-0000-0002-000000000073', '00000000-0000-0000-0001-000000000007', 'Those who grieve', 'For families remembering loved ones this Christmas — the comfort of the God of all comfort.', 3),
-  ('00000000-0000-0000-0002-000000000081', '00000000-0000-0000-0001-000000000008', 'Ethnic minorities and refugees', 'For South and Southeast Asian neighbours and asylum seekers — welcome, dignity and provision.', 1),
-  ('00000000-0000-0000-0002-000000000082', '00000000-0000-0000-0001-000000000008', 'Social workers and NGOs', 'For people serving the poor and marginalised — strength, wisdom and joy in their work.', 2),
-  ('00000000-0000-0000-0002-000000000083', '00000000-0000-0000-0001-000000000008', 'Estate residents', 'For neighbours in crowded estates — patience, kindness and community.', 3),
-  ('00000000-0000-0000-0002-000000000091', '00000000-0000-0000-0001-000000000009', 'Unity of the church', 'For churches across Hong Kong to stand together in love and serve the city as one.', 1),
-  ('00000000-0000-0000-0002-000000000092', '00000000-0000-0000-0001-000000000009', 'Office workers', 'For people working late in the towers around us — healthy work-life balance and meaningful work.', 2),
-  ('00000000-0000-0000-0002-000000000093', '00000000-0000-0000-0001-000000000009', 'Peace for Hong Kong', 'For peace, healing and hope for our city and everyone who calls it home.', 3),
-  ('00000000-0000-0000-0002-000000000101', '00000000-0000-0000-0001-000000000010', 'Tram drivers and depot staff', 'Thanks for the drivers and staff who keep the "ding ding" running — safety, rest and blessing.', 1),
-  ('00000000-0000-0000-0002-000000000102', '00000000-0000-0000-0001-000000000010', 'Young families', 'For young families in the western district — that homes would be places of love and patience.', 2),
-  ('00000000-0000-0000-0002-000000000103', '00000000-0000-0000-0001-000000000010', 'The year ahead', 'Thanksgiving for this evening and blessing on Hong Kong in the year ahead.', 3)
+  ('00000000-0000-0000-0002-000000000011', '00000000-0000-0000-0001-000000000001', 'People without a secure home', 'For people sleeping rough or in insecure accommodation: somewhere safe to stay, support they can trust and practical help towards greater stability.', 1),
+  ('00000000-0000-0000-0002-000000000012', '00000000-0000-0000-0001-000000000001', 'Older neighbours', 'For older neighbours who live alone or would welcome extra support: dependable company, help with daily needs and friendships across generations.', 2),
+  ('00000000-0000-0000-0002-000000000021', '00000000-0000-0000-0001-000000000002', 'Families in limited space', 'For safer, more adequate homes, manageable living costs and patience within households. For shared spaces where families can find friendship and support.', 1),
+  ('00000000-0000-0000-0002-000000000022', '00000000-0000-0000-0001-000000000002', 'Children growing up here', 'For room to learn, play and rest; encouraging adults; and opportunities to discover their interests and develop their abilities.', 2),
+  ('00000000-0000-0000-0002-000000000031', '00000000-0000-0000-0001-000000000003', 'Shopkeepers and their teams', 'For viable livelihoods, fair arrangements and wise decisions through change. Remember staff and families whose income depends on these businesses.', 1),
+  ('00000000-0000-0000-0002-000000000032', '00000000-0000-0000-0001-000000000003', 'People carrying skills forward', 'Give thanks for knowledge and trust built over years. For opportunities to pass on specialist skills and for people learning a trade.', 2),
+  ('00000000-0000-0000-0002-000000000041', '00000000-0000-0000-0001-000000000004', 'Domestic workers', 'For fair pay, privacy, proper rest and safe working relationships. For friendship, connection with family and trustworthy help when difficulties arise.', 1),
+  ('00000000-0000-0000-0002-000000000042', '00000000-0000-0000-0001-000000000004', 'Business leaders and their teams', 'For honest decisions, fair treatment of colleagues and customers, and courage to act responsibly. For meaningful work and time for relationships and rest.', 2),
+  ('00000000-0000-0000-0002-000000000051', '00000000-0000-0000-0001-000000000005', 'People relying on the courts', 'For clear information, access to appropriate legal advice and a fair hearing, particularly for people navigating proceedings without representation.', 1),
+  ('00000000-0000-0000-0002-000000000052', '00000000-0000-0000-0001-000000000005', 'Those serving the public', 'For wisdom in decisions about housing, services and public resources. For careful listening, impartial service and attention to people who are easily overlooked.', 2),
+  ('00000000-0000-0000-0002-000000000061', '00000000-0000-0000-0001-000000000006', 'Family carers', 'For suitable care arrangements, clear information and practical help, so a break or personal appointment becomes possible. For others willing to share responsibility.', 1),
+  ('00000000-0000-0000-0002-000000000062', '00000000-0000-0000-0001-000000000006', 'Neighbours facing language barriers', 'For understandable information, appropriate language support and fair access to services. For friendships and opportunities to contribute fully to community life.', 2),
+  ('00000000-0000-0000-0002-000000000071', '00000000-0000-0000-0001-000000000007', 'Children receiving care', 'For safety, lasting relationships and wise plans for their future. For learning, friendships and everyday joys, and strength for the adults caring for them.', 1),
+  ('00000000-0000-0000-0002-000000000072', '00000000-0000-0000-0001-000000000007', 'Shop and restaurant teams', 'For fair working arrangements, considerate customers, safe journeys home and time to rest. Give thanks for the people whose work makes an evening out possible.', 2),
+  ('00000000-0000-0000-0002-000000000081', '00000000-0000-0000-0001-000000000008', 'Patients and those beside them', 'For compassionate treatment, wise decisions and strength for patients, families and healthcare teams. For people to have someone dependable alongside them.', 1),
+  ('00000000-0000-0000-0002-000000000082', '00000000-0000-0000-0001-000000000008', 'People affected by gambling', 'For people across Hong Kong facing gambling-related harm: trustworthy help and support towards recovery. For affected families: financial safety, appropriate advice and care of their own.', 2)
 on conflict (id) do update set district_id = excluded.district_id, title = excluded.title, body = excluded.body, sort_order = excluded.sort_order;
 
 -- Remove songs dropped from the set list.

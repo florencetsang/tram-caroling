@@ -80,7 +80,7 @@ and host changes sync live between tabs of the same browser (open `/admin` in on
 | Table | Purpose | Access (RLS) |
 | --- | --- | --- |
 | `events` | Event name/date | read: everyone · write: event admins |
-| `districts` | Name, Chinese name, order, start point on the tram line | read: everyone · write: admins |
+| `districts` | Name, Chinese name, order, start point on the tram line, local story (`story_title`, `description`, `source_label`, `source_url`) | read: everyone · write: admins |
 | `prayer_items` | Prayer items per district | read: everyone · write: admins |
 | `songs` | Title, author, key, ChordPro text, score URL | read: everyone · write: admins |
 | `event_state` | Live state: current song/section, district override, announcement, `prayer_partners_on` (Realtime) | read: everyone · write: admins |
