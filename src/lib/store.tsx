@@ -475,9 +475,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         return;
       }
       const sb = getSupabase()!;
+      // day_off always comes from the registration form; participants can't change it.
+      const { day_off: _dayOff, ...editable } = input;
       const { error: err } = await sb
         .from('profiles')
-        .update({ ...input, updated_at: new Date().toISOString() })
+        .update({ ...editable, updated_at: new Date().toISOString() })
         .eq('id', user.profile_id);
       if (err) throw new Error(err.message);
       await loadPeople(user.profile_id);

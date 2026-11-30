@@ -288,13 +288,64 @@ Christ the [C]Lord, the [F]newborn [C]King.
     id: sid(5),
     title: 'Praise',
     author: null,
-    song_key: null,
+    song_key: 'A',
     score_url: null,
     sort_order: 5,
     session: '🙌 02 · Wonder & Worship',
     chordpro: `{title: Praise}
+{key: A}
 
-{comment: Lyrics and chords to be added by an admin (licensed song).}
+{start_of_verse: Intro}
+[A]Let everything that has breath
+Praise the Lord
+Praise the Lord
+{end_of_verse}
+
+{start_of_verse: Verse 1}
+I'll [A]praise in the valley
+[D]Praise on the [A]mountain
+I'll [E]praise when I'm sure
+[D]Praise when I'm [A]doubting
+I'll [A]praise when outnumbered
+[D]Praise when sur[A]rounded
+'Cause [E]praise is the [D]waters
+My enemies [A]drown in
+{end_of_verse}
+
+{start_of_verse: Pre-Chorus}
+As [E]long as I'm breathing
+[D]I've got a reason to
+{end_of_verse}
+
+{start_of_chorus: Chorus}
+[F#m]Pra-[D]ise the [A]Lord oh my [E]soul
+[F#m]Pra-[D]ise the [A]Lord oh my [E]soul
+[F#m]I won't be quiet
+[D]My God is alive
+[A]How could I [E]keep it inside
+{end_of_chorus}
+
+{start_of_verse: Verse 2}
+I'll [A]praise when I feel it
+I'll [D]praise when I [A]don't
+I'll [E]praise 'cause I [D]know
+You're still in con[A]trol
+'Cause my [A]praise is a weapon
+It's [D]more than a [A]sound
+My [E]praise is the [D]shout
+That brings Jericho [A]down
+{end_of_verse}
+
+{start_of_bridge: Bridge}
+I'll [A]praise 'cause You're sovereign
+[Bm]Praise 'cause You reign
+[C#m]Praise 'cause You rose
+And de[D]feated the grave
+I'll [A]praise 'cause You're faithful
+[Bm]Praise 'cause You're true
+[C#m]Praise 'cause there's nobody
+[D]Greater than You
+{end_of_bridge}
 `,
   },
   {
@@ -382,39 +433,171 @@ And [D]with His [G]blood man[D]kind [A]hath [D]bought.
     id: sid(8),
     title: 'Holy Forever',
     author: null,
-    song_key: null,
+    song_key: 'G',
     score_url: null,
     sort_order: 8,
     session: '🙌 02 · Wonder & Worship',
     chordpro: `{title: Holy Forever}
+{key: G}
 
-{comment: Lyrics and chords to be added by an admin (licensed song).}
+{start_of_verse: Verse 1}
+[G]A thousand generations
+[C]Falling down in [G]worship
+To [Em]sing the song of [D]ages to the [C]Lamb
+And [G]all who've gone before us and
+[C]All who will be[G]lieve
+Will [Em]sing the song of [D]ages to the [C]Lamb
+{end_of_verse}
+
+{start_of_verse: Pre-chorus}
+Your [C]name is the highest
+Your [D]name is the greatest
+Your [Em]name stands above them [C]all
+All [C]thrones and dominions
+All [D]powers and positions
+Your [Em]name stands above them [Am]all
+{end_of_verse}
+
+{start_of_chorus}
+And the angels [C]cry, [D]Holy
+All creation [G]cries, [Em]Holy
+You are lifted [Am]high, [D]Holy
+Holy for[G]ever
+Hear your people [C]sing, [D]Holy
+To the King of [G]Kings, [Em]Holy
+You will always [Am]be, [D]Holy
+Holy for[G]ever
+{end_of_chorus}
+
+{start_of_verse: Verse 2}
+[G]If you've been forgiven and
+[C]If you've been re[G]deemed
+[Em]Sing the song for[D]ever to the [C]Lamb
+[G]If you walk in freedom and
+[C]If you bear His [G]name
+[Em]Sing the song for[D]ever to the [C]Lamb
+We'll [Em]sing the song for[D]ever and a[C]men
+{end_of_verse}
+
+{start_of_verse: Tag}
+You will always [Am]be, [D]Holy
+Holy for[G]ever
+{end_of_verse}
 `,
   },
   {
     id: sid(9),
     title: '我向祢禱告',
     author: null,
-    song_key: null,
+    song_key: 'E',
     score_url: null,
     sort_order: 9,
     session: '💛 03 · Hope to Carry Home',
     chordpro: `{title: 我向祢禱告}
+{key: E}
 
-{comment: Lyrics and chords to be added by an admin (licensed song).}
+{start_of_verse: Verse 1}
+[E]祢是我神 是我的[A]依傍
+[F#m]在我無助困苦中 [B]祢在細聽察[E]看
+[A]是我磐石[B]與拯救 [G#m]是我高臺[C#m]與詩歌
+[A]祢體恤我 [B]祢保守我
+{end_of_verse}
+
+{start_of_verse: Verse 2}
+[E]祢是我神 是我的[Amaj7]依傍
+[F#m]在我無助困苦中 [B]祢在細聽察[E]看
+[Amaj7]是我能力[B7/D#]與保障 [G#m7]是我盾牌[C#m7]與幫助
+[F#m]祢應許我 [Dmaj7]祢在掌舵 [B] [B7]
+{end_of_verse}
+
+{start_of_chorus: Chorus 1}
+我向[E]祢禱告 縱使我[G#m7]軟弱
+我雖[C#m7]失信 祢仍[Bm]然可[E]信
+面對的[Amaj7]山嶺那麼[B]高
+路徑[G#m7]艱難如[C#m7]沒去路
+但[F#m]信靠祢 祢定會[B]開路
+{end_of_chorus}
+
+{start_of_chorus: Chorus 2}
+向世[E]界宣告 祢是我[G#m7]盼望
+我心[C#m7]相信 靠著[Bm]祢(終會)得[E7]勝
+讓祢的[A]手替我[B]爭戰
+奉[G#m7]祢的名成[C#m7]就美事
+一心[F#m7]倚靠祢 遵行祢[A/B]旨意 (神蹟必可看見)
+{end_of_chorus}
+
+{start_of_bridge: Bridge}
+[A]我看著[B/A]眾山嶺 [G#m7]吩咐它們[C#m7]挪開
+在[A]祢並沒[B]有難成的[E]事
+[A]祢教導[B/A]我禱告 [G#m7]要帶著信心[C#m7]宣告 (要帶著權柄宣告)
+相[A]信祢定[F#m7]會聽[B]到
+{end_of_bridge}
+
+{comment: 升key (Key of F)}
+
+{start_of_chorus: Chorus 2}
+向世[F]界宣告 祢是我[Am]盼望
+我心[Dm7]相信 靠著[Cm]祢(終會)得[F]勝
+讓祢的[Bb]手替我[C]爭戰
+奉[Am]祢的名成[Dm]就美事
+一心[Bb]倚靠祢 遵行祢[C]旨意 (神蹟必可看見)
+{end_of_chorus}
+
+{start_of_verse: Coda}
+讓祢的[Bb]手替我[C7]爭戰
+奉[Am7]祢的名成[Dm]就美事
+只[Gm7]想看見 我只[C]想看見 祢[Bb/C]旨意彰[F]顯
+{end_of_verse}
 `,
   },
   {
     id: sid(10),
     title: 'What a Beautiful Name',
     author: null,
-    song_key: null,
+    song_key: 'D',
     score_url: null,
     sort_order: 10,
     session: '💛 03 · Hope to Carry Home',
     chordpro: `{title: What a Beautiful Name}
+{key: D}
 
-{comment: Lyrics and chords to be added by an admin (licensed song).}
+{start_of_verse: Verse 1}
+[D]You were the Word at the beginning
+One with [G]God the [Bm]Lord most [A]High
+[Bm]Your hidden glory in cre[D]ation
+Now re[G]vealed in [Bm]You our [A]Christ
+{end_of_verse}
+
+{start_of_chorus}
+{comment: Beautiful / Wonderful / Powerful - substitute for each chorus}
+What a beautiful Name it [D]is
+What a beautiful Name it [A]is
+The Name of [Bm]Jesus [A]Christ my [G]King
+What a beautiful Name it [D]is
+Nothing compares to [A]this
+What a beautiful Name it [Bm]is, the [A]Name of [G]Jesus
+{end_of_chorus}
+
+{start_of_verse: Verse 2}
+[D]You didn't want heaven without us
+So Jesus [G]You brought [Bm]heaven [A]down
+[Bm]My sin was great, Your [A]love was [D]greater
+What could [G]sepa[Bm]rate us [A]now
+{end_of_verse}
+
+{start_of_bridge: Bridge 1}
+Death could not hold [G]You, the veil tore be[A]fore You
+You silenced the [Bm]boast of sin and [F#m]grave
+The heavens are [G]roaring, the praise of Your [A]glory
+For You are [Bm]raised to life a[F#m]gain
+{end_of_bridge}
+
+{start_of_bridge: Bridge 2}
+You have no [G]rival, You have no [A]equal
+Now and for[Bm]ever God You [F#m]reign
+Yours is the [G]Kingdom, Yours is the [A]glory
+Yours is the [Bm]Name above all [A]names
+{end_of_bridge}
 `,
   },
   {
