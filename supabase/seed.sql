@@ -394,10 +394,47 @@ $cp$
 ),
 (
   '00000000-0000-0000-0003-000000000010', '00000000-0000-0000-0000-000000000001',
-  'What a Beautiful Name', null, null, 10, '💛 03 · Hope to Carry Home',
+  'What a Beautiful Name', null, 'D', 10, '💛 03 · Hope to Carry Home',
 $cp${title: What a Beautiful Name}
+{key: D}
 
-{comment: Lyrics and chords to be added by an admin (licensed song).}
+{start_of_verse: Verse 1}
+[D]You were the Word at the beginning
+One with [G]God the [Bm]Lord most [A]High
+[Bm]Your hidden glory in cre[D]ation
+Now re[G]vealed in [Bm]You our [A]Christ
+{end_of_verse}
+
+{start_of_chorus}
+{comment: Beautiful / Wonderful / Powerful - substitute for each chorus}
+What a beautiful Name it [D]is
+What a beautiful Name it [A]is
+The Name of [Bm]Jesus [A]Christ my [G]King
+What a beautiful Name it [D]is
+Nothing compares to [A]this
+What a beautiful Name it [Bm]is, the [A]Name of [G]Jesus
+{end_of_chorus}
+
+{start_of_verse: Verse 2}
+[D]You didn't want heaven without us
+So Jesus [G]You brought [Bm]heaven [A]down
+[Bm]My sin was great, Your [A]love was [D]greater
+What could [G]sepa[Bm]rate us [A]now
+{end_of_verse}
+
+{start_of_bridge: Bridge 1}
+Death could not hold [G]You, the veil tore be[A]fore You
+You silenced the [Bm]boast of sin and [F#m]grave
+The heavens are [G]roaring, the praise of Your [A]glory
+For You are [Bm]raised to life a[F#m]gain
+{end_of_bridge}
+
+{start_of_bridge: Bridge 2}
+You have no [G]rival, You have no [A]equal
+Now and for[Bm]ever God You [F#m]reign
+Yours is the [G]Kingdom, Yours is the [A]glory
+Yours is the [Bm]Name above all [A]names
+{end_of_bridge}
 $cp$
 ),
 (
