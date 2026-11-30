@@ -6,7 +6,7 @@ import { Avatar, MyPrayerPartners } from '@/components/ProfileBits';
 import { DEMO_ROSTER } from '@/data/demo';
 import { formatCode } from '@/lib/formImport';
 import { cleanSocials, SOCIAL_LABELS } from '@/lib/socials';
-import { useStore, type PrayerCardInput, type ProfileInput } from '@/lib/store';
+import { useStore, type ProfileInput } from '@/lib/store';
 import { SOCIAL_KEYS } from '@/lib/types';
 
 function SignIn() {
@@ -219,68 +219,27 @@ function ProfileEditor() {
   );
 }
 
-function PrayerCardEditor() {
-  const { myCard, savePrayerCard } = useStore();
-  const [form, setForm] = useState<PrayerCardInput>({ conversation_starter: '', prayer_request: '' });
-  const [status, setStatus] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
-
-  useEffect(() => {
-    setForm({
-      conversation_starter: myCard?.conversation_starter ?? '',
-      prayer_request: myCard?.prayer_request ?? '',
-    });
-  }, [myCard]);
-
-  const onSubmit = async (e: FormEvent) => {
-    e.preventDefault();
-    setBusy(true);
-    setStatus(null);
-    try {
-      await savePrayerCard({
-        conversation_starter: form.conversation_starter?.trim() || null,
-        prayer_request: form.prayer_request?.trim() || null,
-      });
-      setStatus('Saved ✓');
-    } catch (err) {
-      setStatus(err instanceof Error ? err.message : 'Could not save.');
-    } finally {
-      setBusy(false);
-    }
-  };
-
+function PrayerCardView() {
+  const { myCard } = useStore();
   return (
-    <form className="card space-y-3" onSubmit={onSubmit}>
+    <div className="card space-y-3">
       <div>
         <h3 className="text-xl">🙏 For your prayer partner</h3>
-        <p className="text-sm text-ink-500">Only your prayer partner (and the organisers) can see this.</p>
+        <p className="text-sm text-ink-500">
+          Only your prayer partner (and the organisers) can see this. Contact the organisers to change it.
+        </p>
       </div>
-      <label className="block">
-        <span className="label">Give your prayer partner a conversation starter</span>
-        <textarea
-          className="input min-h-20"
-          value={form.conversation_starter ?? ''}
-          onChange={(e) => setForm((f) => ({ ...f, conversation_starter: e.target.value }))}
-          maxLength={1000}
-        />
-      </label>
-      <label className="block">
-        <span className="label">How can your prayer partner pray for you this December?</span>
-        <textarea
-          className="input min-h-24"
-          value={form.prayer_request ?? ''}
-          onChange={(e) => setForm((f) => ({ ...f, prayer_request: e.target.value }))}
-          maxLength={2000}
-        />
-      </label>
-      <button className="btn-primary w-full" disabled={busy}>
-        Save
-      </button>
-      {status && <p className="text-center text-sm text-ink-600 dark:text-ink-400">{status}</p>}
-    </form>
+      <div>
+        <span className="label">Conversation starter for your prayer partner</span>
+        <p className="whitespace-pre-wrap">{myCard?.conversation_starter || '—'}</p>
+      </div>
+      <div>
+        <span className="label">How your prayer partner can pray for you this December</span>
+        <p className="whitespace-pre-wrap">{myCard?.prayer_request || '—'}</p>
+      </div>
+    </div>
   );
 }
-
 export default function MePage() {
   const { user, isAdmin } = useStore();
   return (
@@ -290,7 +249,7 @@ export default function MePage() {
         <>
           <MyPrayerPartners />
           <ProfileEditor />
-          <PrayerCardEditor />
+          <PrayerCardView />
         </>
       ) : (
         <SignIn />
