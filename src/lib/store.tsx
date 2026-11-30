@@ -52,7 +52,6 @@ interface StoreValue {
   isAdmin: boolean;
   updateEventState(patch: EventStatePatch): Promise<void>;
   saveProfile(input: ProfileInput): Promise<void>;
-  savePrayerCard(input: PrayerCardInput): Promise<void>;
   uploadAvatar(file: File): Promise<string>;
   signInWithCode(code: string): Promise<void>;
   signOut(): Promise<void>;
@@ -488,22 +487,6 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     [demo, user, loadPeople, updateDemoEntry],
   );
 
-  const savePrayerCard = useCallback(
-    async (input: PrayerCardInput) => {
-      if (!user) throw new Error('Please sign in first.');
-      const card: PrayerCard = { ...input, profile_id: user.profile_id };
-      if (demo) {
-        updateDemoEntry(user.profile_id, (r) => ({ ...r, card }));
-        return;
-      }
-      const sb = getSupabase()!;
-      const { error: err } = await sb.from('prayer_cards').upsert({ ...card, updated_at: new Date().toISOString() });
-      if (err) throw new Error(err.message);
-      setSbCard(card);
-    },
-    [demo, user, updateDemoEntry],
-  );
-
   const uploadAvatar = useCallback(
     async (file: File) => {
       if (!user) throw new Error('Please sign in first.');
@@ -744,7 +727,6 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     isAdmin,
     updateEventState,
     saveProfile,
-    savePrayerCard,
     uploadAvatar,
     signInWithCode,
     signOut,
