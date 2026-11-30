@@ -117,7 +117,6 @@ function ProfileEditor() {
         bio: form.bio?.trim() || null,
         church: form.church?.trim() || null,
         gender: form.gender?.trim() || null,
-        day_off: form.day_off?.trim() || null,
         mbti: form.mbti?.trim() || null,
         socials: cleanSocials(form.socials),
       });
@@ -159,10 +158,11 @@ function ProfileEditor() {
             <option value="Male" />
           </datalist>
         </label>
-        <label className="block">
+        <div className="block">
           <span className="label">Your ideal day off usually involves…</span>
-          <textarea className="input min-h-20" value={form.day_off ?? ''} onChange={(e) => set('day_off', e.target.value)} maxLength={500} />
-        </label>
+          <p className="input min-h-20 whitespace-pre-wrap opacity-80">{form.day_off || '—'}</p>
+          <span className="text-xs opacity-70">From your registration form — can’t be edited.</span>
+        </div>
         <label className="block">
           <span className="label">MBTI (if you know it)</span>
           <input className="input uppercase" value={form.mbti ?? ''} onChange={(e) => set('mbti', e.target.value)} maxLength={20} placeholder="e.g. ENFJ" />
