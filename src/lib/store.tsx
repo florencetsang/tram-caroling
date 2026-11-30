@@ -227,7 +227,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         sb.from('events').select('name').eq('id', EVENT_ID).maybeSingle(),
         sb
           .from('districts')
-          .select('id, name, name_zh, sort_order, start_lat, start_lng, description, prayer_items(id, district_id, title, body, sort_order)')
+          .select('id, name, name_zh, sort_order, start_lat, start_lng, story_title, description, source_label, source_url, prayer_items(id, district_id, title, body, sort_order)')
           .eq('event_id', EVENT_ID)
           .order('sort_order'),
         sb

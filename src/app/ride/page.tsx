@@ -22,6 +22,35 @@ const PROGRESS_MAX_AGE_MS = 4 * 60 * 60 * 1000;
 
 type Source = 'gps' | 'simulate';
 
+function DistrictStory({ district, onDark = false }: { district: District; onDark?: boolean }) {
+  if (!district.story_title && !district.description) return null;
+  return (
+    <div className="space-y-1">
+      {district.story_title && (
+        <p className={`font-serif text-2xl leading-snug ${onDark ? 'text-gold-300' : ''}`}>{district.story_title}</p>
+      )}
+      {district.description && (
+        <p className={`text-base leading-relaxed ${onDark ? 'text-ink-200' : 'text-ink-700 dark:text-ink-300'}`}>
+          {district.description}
+          {district.source_url && (
+            <>
+              {' '}
+              <a
+                href={district.source_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`whitespace-nowrap font-semibold underline ${onDark ? 'text-gold-300' : 'text-tram-700 dark:text-gold-400'}`}
+              >
+                {district.source_label || 'Source'} ↗
+              </a>
+            </>
+          )}
+        </p>
+      )}
+    </div>
+  );
+}
+
 function PrayerList({ district, onDark = false }: { district: District; onDark?: boolean }) {
   if (!district.prayer_items.length)
     return <p className={onDark ? 'text-ink-300' : 'text-ink-500'}>No prayer items yet.</p>;
@@ -49,7 +78,10 @@ export default function RoutePage() {
   const route = useMemo(() => buildRouteIndex(TRAM_ROUTE), []);
   const spans = useMemo(() => buildDistrictSpans(route, districts), [route, districts]);
   const ordered = useMemo(
-    () => spans.map((s) => districts.find((d) => d.id === s.id)).filter((d): d is District => !!d),
+    () =>
+      [...new Set(spans.map((s) => s.id))]
+        .map((id) => districts.find((d) => d.id === id))
+        .filter((d): d is District => !!d),
     [spans, districts],
   );
 
@@ -118,7 +150,14 @@ export default function RoutePage() {
   const currentId = override ?? locationDistrictId;
   const currentIndex = ordered.findIndex((d) => d.id === currentId);
   const current = currentIndex >= 0 ? ordered[currentIndex] : null;
-  const next = currentIndex >= 0 ? (ordered[currentIndex + 1] ?? null) : (ordered[0] ?? null);
+  let next: District | null;
+  if (!override && along !== null) {
+    const spanIndex = spans.findIndex((s) => along! >= s.start && along! < s.end);
+    const nextSpan = spanIndex >= 0 ? spans[spanIndex + 1] : undefined;
+    next = nextSpan ? (districts.find((d) => d.id === nextSpan.id) ?? null) : null;
+  } else {
+    next = currentIndex >= 0 ? (ordered[currentIndex + 1] ?? null) : (ordered[0] ?? null);
+  }
 
   let sourceLabel = '';
   if (override) sourceLabel = 'Set by the host';
@@ -137,6 +176,16 @@ export default function RoutePage() {
 
   return (
     <div className="space-y-4">
+      <section className="space-y-2">
+        <h1 className="text-3xl leading-tight">Our neighbours, along the way</h1>
+        <p className="text-base leading-relaxed text-ink-700 dark:text-ink-300">
+          Christmas celebrates God coming near to us in Jesus. As we sing our way through Hong Kong, these local
+          stories invite us to notice the people sharing this city. Choose a place or a need that catches your
+          attention, and bring it before God in your own words.
+        </p>
+        <p className="text-sm text-ink-500">Browse any neighbourhood, with or without location access.</p>
+      </section>
+
       <TramMap
         route={route}
         spans={spans}
@@ -205,17 +254,20 @@ export default function RoutePage() {
               {current ? current.name : 'Not on the line yet'}
               {current?.name_zh && <span className="ml-2 text-2xl text-gold-300">{current.name_zh}</span>}
             </h2>
-            {current?.description && <p className="serif-italic mt-1 text-lg text-ink-200">{current.description}</p>}
           </div>
           {sourceLabel && (
             <span className="chip shrink-0 border border-gold-400/50 text-gold-300">{sourceLabel}</span>
           )}
         </div>
         {current ? (
-          <PrayerList district={current} onDark />
+          <>
+            <DistrictStory district={current} onDark />
+            <p className="eyebrow pt-1 text-gold-300 dark:text-gold-400">Hold in prayer</p>
+            <PrayerList district={current} onDark />
+          </>
         ) : (
           <p className="text-ink-200">
-            When the tram is moving, the current district and its prayer items appear here.
+            When the tram is moving, the current neighbourhood and its prayer items appear here.
           </p>
         )}
         {next && (
@@ -229,7 +281,7 @@ export default function RoutePage() {
       <section className="space-y-2">
         <div className="pt-2">
           <p className="eyebrow">Along the line</p>
-          <h3 className="mt-1 text-2xl">All districts</h3>
+          <h3 className="mt-1 text-2xl">All neighbourhoods</h3>
         </div>
         {ordered.map((d) => {
           const open = selectedId === d.id;
@@ -250,13 +302,29 @@ export default function RoutePage() {
                 <span aria-hidden>{open ? '▾' : '▸'}</span>
               </button>
               {open && (
-                <div className="px-4 pb-4">
+                <div className="space-y-3 px-4 pb-4">
+                  <DistrictStory district={d} />
+                  <p className="eyebrow pt-1">Hold in prayer</p>
                   <PrayerList district={d} />
                 </div>
               )}
             </div>
           );
         })}
+      </section>
+
+      <section className="card space-y-3">
+        <p className="eyebrow">To close</p>
+        <h3 className="text-2xl">A prayer for the city we share</h3>
+        <p className="text-base leading-relaxed text-ink-700 dark:text-ink-300">
+          Father, thank You for Hong Kong and the people who keep it moving. Thank You for the tram staff, for
+          everyone making this evening possible, and for the joy of celebrating Jesus together.
+        </p>
+        <p className="text-base leading-relaxed text-ink-700 dark:text-ink-300">
+          Be close to those for whom this Christmas carries grief or uncertainty. Help us and our churches to offer
+          patient friendship, practical care and the hope of Jesus with gentleness. As we return to our routines and
+          look towards a new year, teach us to love our neighbours with attention and generosity. Amen.
+        </p>
       </section>
     </div>
   );

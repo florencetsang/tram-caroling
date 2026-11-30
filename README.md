@@ -80,7 +80,7 @@ and host changes sync live between tabs of the same browser (open `/admin` in on
 | Table | Purpose | Access (RLS) |
 | --- | --- | --- |
 | `events` | Event name/date | read: everyone · write: event admins |
-| `districts` | Name, Chinese name, order, start point on the tram line | read: everyone · write: admins |
+| `districts` | Name, Chinese name, order, start point on the tram line, local story (`story_title`, `description`, `source_label`, `source_url`) | read: everyone · write: admins |
 | `prayer_items` | Prayer items per district | read: everyone · write: admins |
 | `songs` | Title, author, key, ChordPro text, score URL | read: everyone · write: admins |
 | `event_state` | Live state: current song/section, district override, announcement, `prayer_partners_on` (Realtime) | read: everyone · write: admins |
@@ -99,9 +99,9 @@ For the MVP, edit districts, prayer items and songs in the Supabase **Table Edit
 
 - **Prayer items:** add rows to `prayer_items` with the district's `id` and a `sort_order`.
 - **Districts:** `start_lat`/`start_lng` is where the district's stretch of the line begins; the app
-  snaps it to the route and a district runs until the next one starts. The route is a loop that
-  passes the same streets twice, so districts are placed in `sort_order`, each at or after the
-  previous one (a return-leg district can reuse an outbound street's coordinates).
+  snaps it to the route and a district runs until the next one starts. List districts once, in
+  outbound `sort_order`; on the return leg the app reuses the same districts in reverse, each
+  starting where the next one began outbound.
 - **Songs:** paste ChordPro into `chordpro`. For a score, upload a PDF/image to the `scores` bucket
   and paste its public URL into `score_url`.
 - **Route geometry:** `src/data/route.ts` (approximate tram centre-line; refine if needed).

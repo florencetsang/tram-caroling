@@ -18,15 +18,33 @@ type DistrictSeed = Omit<District, 'id' | 'prayer_items' | 'sort_order'> & {
 
 const DISTRICT_SEEDS: DistrictSeed[] = [
   {
-    name: 'Whitty Street & Sai Ying Pun',
-    name_zh: '屈地街・西營盤',
+    name: 'Shek Tong Tsui',
+    name_zh: '石塘咀',
     start_lat: 22.2866,
     start_lng: 114.1365,
-    description: 'Setting off from the Whitty Street Tram Depot through old streets and dried seafood shops.',
+    story_title: 'Someone to turn to',
+    description:
+      'A meal, a place to wash and dependable company all matter to everyday life. On Fung Mat Road, Saint Barnabas’ Society and Home offers practical support and outreach. Nearby elderly services also help people manage daily life at home. Both are reminders of the difference steady, personal care can make.',
+    source_label: "Saint Barnabas' Society and Home",
+    source_url: 'https://sbsh.org.hk/en/our-service/',
     prayers: [
-      ['Elderly living alone', 'For older neighbours in walk-up flats — for companionship, health and people who visit them.'],
-      ['Local shop owners', 'For family businesses facing high rents — provision and perseverance.'],
-      ['University students', 'For HKU students living nearby: wisdom in study, healthy friendships and hope for the future.'],
+      ['People without a secure home', 'For people sleeping rough or in insecure accommodation: somewhere safe to stay, support they can trust and practical help towards greater stability.'],
+      ['Older neighbours', 'For older neighbours who live alone or would welcome extra support: dependable company, help with daily needs and friendships across generations.'],
+    ],
+  },
+  {
+    name: 'Sai Ying Pun',
+    name_zh: '西營盤',
+    start_lat: 22.2866,
+    start_lng: 114.142,
+    story_title: 'Room for everyday life',
+    description:
+      'Homework, dinner, laundry: ordinary parts of an evening, each needing space. Sai Ying Pun’s community living room offers shared kitchen, study and laundry facilities for eligible subdivided-flat households across Central and Western District. These shared spaces can ease daily routines and give neighbours opportunities to know one another.',
+    source_label: 'swd.gov.hk',
+    source_url: 'https://www.swd.gov.hk/storage/asset/section/575/tc/CLR/CLR_Programme_Brief_c_SYP_202602.pdf',
+    prayers: [
+      ['Families in limited space', 'For safer, more adequate homes, manageable living costs and patience within households. For shared spaces where families can find friendship and support.'],
+      ['Children growing up here', 'For room to learn, play and rest; encouraging adults; and opportunities to discover their interests and develop their abilities.'],
     ],
   },
   {
@@ -34,10 +52,14 @@ const DISTRICT_SEEDS: DistrictSeed[] = [
     name_zh: '上環',
     start_lat: 22.2872,
     start_lng: 114.147,
-    description: 'Western Market, ferry piers and traditional trades.',
+    story_title: 'The people behind a familiar shop',
+    description:
+      'A familiar shop carries years of skill, regular customers and relationships built over time. Major repairs at Western Market began in November 2025, following plans to relocate its fabric traders. Changes to a place also shape the working lives connected to it, including decisions about continuing a business or moving on.',
+    source_label: 'URA',
+    source_url: 'https://www.ura.org.hk/en/project/heritage-preservation-and-revitalisation/western-market',
     prayers: [
-      ['Workers at the ferry piers', 'For those who travel and work around the Macau Ferry Terminal — safety and rest.'],
-      ['Seekers of peace', 'That people searching for meaning in this historic district would find true peace.'],
+      ['Shopkeepers and their teams', 'For viable livelihoods, fair arrangements and wise decisions through change. Remember staff and families whose income depends on these businesses.'],
+      ['People carrying skills forward', 'Give thanks for knowledge and trust built over years. For opportunities to pass on specialist skills and for people learning a trade.'],
     ],
   },
   {
@@ -45,11 +67,14 @@ const DISTRICT_SEEDS: DistrictSeed[] = [
     name_zh: '中環',
     start_lat: 22.284,
     start_lng: 114.1565,
-    description: 'The financial heart of the city.',
+    story_title: 'The lives behind the work',
+    description:
+      'Central’s working life includes boardrooms, shop counters and the households supported by domestic workers. At St John’s Cathedral, Sunday advice grew into HELP for Domestic Workers. That local history points towards a shared concern across different kinds of work: being treated fairly, acting with integrity and having room for life beyond the job.',
+    source_label: 'HELP for Domestic Workers',
+    source_url: 'https://helpfordomesticworkers.org/about-help-for-domestic-workers/',
     prayers: [
-      ['Business and finance', 'For integrity, generosity and rest for people working long hours in offices and banks.'],
-      ['Domestic helpers', 'For the domestic workers who gather here on Sundays — encouragement, fair treatment and strong community.'],
-      ['Churches in Central', 'For congregations serving the city centre to be salt and light.'],
+      ['Domestic workers', 'For fair pay, privacy, proper rest and safe working relationships. For friendship, connection with family and trustworthy help when difficulties arise.'],
+      ['Business leaders and their teams', 'For honest decisions, fair treatment of colleagues and customers, and courage to act responsibly. For meaningful work and time for relationships and rest.'],
     ],
   },
   {
@@ -57,10 +82,14 @@ const DISTRICT_SEEDS: DistrictSeed[] = [
     name_zh: '金鐘',
     start_lat: 22.2795,
     start_lng: 114.163,
-    description: 'Government offices and the courts.',
+    story_title: 'Decisions that reach into daily life',
+    description:
+      'At the High Court on Queensway, a resource centre helps people without lawyers understand forms and procedures in specified civil cases. Nearby, Tamar is home to government offices. Across both settings, people depend on decisions being made with integrity and on information being communicated clearly and patiently.',
+    source_label: 'RC Service',
+    source_url: 'https://rcul.judiciary.hk/rc/eng/servicePro.jsp',
     prayers: [
-      ['Leaders and officials', 'For wisdom, justice and compassion for those who govern and serve the public.'],
-      ['Courts and lawyers', 'For truth and fairness in the courts nearby.'],
+      ['People relying on the courts', 'For clear information, access to appropriate legal advice and a fair hearing, particularly for people navigating proceedings without representation.'],
+      ['Those serving the public', 'For wisdom in decisions about housing, services and public resources. For careful listening, impartial service and attention to people who are easily overlooked.'],
     ],
   },
   {
@@ -68,10 +97,14 @@ const DISTRICT_SEEDS: DistrictSeed[] = [
     name_zh: '灣仔',
     start_lat: 22.2772,
     start_lng: 114.169,
-    description: 'Busy markets, nightlife and old tenement streets.',
+    story_title: 'Help within reach',
+    description:
+      'Finding help can involve knowing whom to ask, having time to get there and understanding the information provided. Wan Chai’s community services include support for carers and assistance for ethnic-minority neighbours. A useful referral, a clear explanation or help arranging care can make the next step easier.',
+    source_label: 'had.gov.hk',
+    source_url: 'https://www.had.gov.hk/rru/tc_chi/programmes/support_service_centres.htm',
     prayers: [
-      ['The vulnerable', 'For people caught in addiction, exploitation or poverty — protection, freedom and restoration.'],
-      ['Street markets', 'For hawkers and market workers on Tai Yuen Street and Cross Street.'],
+      ['Family carers', 'For suitable care arrangements, clear information and practical help, so a break or personal appointment becomes possible. For others willing to share responsibility.'],
+      ['Neighbours facing language barriers', 'For understandable information, appropriate language support and fair access to services. For friendships and opportunities to contribute fully to community life.'],
     ],
   },
   {
@@ -79,10 +112,14 @@ const DISTRICT_SEEDS: DistrictSeed[] = [
     name_zh: '銅鑼灣',
     start_lat: 22.2794,
     start_lng: 114.1804,
-    description: 'Shopping crowds around Yee Wo Street and Times Square.',
+    story_title: 'Everyday life behind the busy streets',
+    description:
+      'Behind Causeway Bay’s familiar shopping streets are homes, schools and places of care. At 66 Leighton Road, Po Leung Kuk provides residential care for children. Their everyday needs include what helps any child grow: security, dependable adults, friendship and room to play.',
+    source_label: '社會福利署',
+    source_url: 'https://www.swd.gov.hk/tc/pubsvc/district/ewc/infobook1/',
     prayers: [
-      ['Young people', 'For teenagers and young adults who hang out here — identity, purpose and healthy hope.'],
-      ['Retail workers', 'For shop staff working long holiday hours — patience, kindness from customers and rest.'],
+      ['Children receiving care', 'For safety, lasting relationships and wise plans for their future. For learning, friendships and everyday joys, and strength for the adults caring for them.'],
+      ['Shop and restaurant teams', 'For fair working arrangements, considerate customers, safe journeys home and time to rest. Give thanks for the people whose work makes an evening out possible.'],
     ],
   },
   {
@@ -90,47 +127,14 @@ const DISTRICT_SEEDS: DistrictSeed[] = [
     name_zh: '跑馬地',
     start_lat: 22.2775,
     start_lng: 114.1818,
-    description: 'Round the racecourse loop, past the hospitals and the old cemeteries.',
+    story_title: 'People to stand beside',
+    description:
+      'Hong Kong Sanatorium & Hospital on Village Road gives us a local reason to remember people facing illness and those caring for them. Waiting for answers, receiving treatment or supporting someone through a difficult period can involve practical needs as well as emotional ones. Steady companionship matters alongside professional care.',
+    source_label: 'HKSH',
+    source_url: 'https://www.hksh.com/location/happy-valley',
     prayers: [
-      ['Freedom from gambling', 'For people and families harmed by gambling — freedom, healing and real hope.'],
-      ['Hospitals and carers', 'For patients, doctors and nurses in the hospitals nearby — comfort, skill and strength.'],
-      ['Those who grieve', 'For families remembering loved ones this Christmas — the comfort of the God of all comfort.'],
-    ],
-  },
-  {
-    name: 'Wan Chai (return)',
-    name_zh: '灣仔（回程）',
-    start_lat: 22.2794,
-    start_lng: 114.1804,
-    description: 'Heading back west along Hennessy Road.',
-    prayers: [
-      ['Ethnic minorities and refugees', 'For South and Southeast Asian neighbours and asylum seekers — welcome, dignity and provision.'],
-      ['Social workers and NGOs', 'For people serving the poor and marginalised — strength, wisdom and joy in their work.'],
-      ['Estate residents', 'For neighbours in crowded estates — patience, kindness and community.'],
-    ],
-  },
-  {
-    name: 'Admiralty & Central (return)',
-    name_zh: '金鐘・中環（回程）',
-    start_lat: 22.2774,
-    start_lng: 114.1671,
-    description: 'Back through the city centre.',
-    prayers: [
-      ['Unity of the church', 'For churches across Hong Kong to stand together in love and serve the city as one.'],
-      ['Office workers', 'For people working late in the towers around us — healthy work-life balance and meaningful work.'],
-      ['Peace for Hong Kong', 'For peace, healing and hope for our city and everyone who calls it home.'],
-    ],
-  },
-  {
-    name: 'Sheung Wan & Sai Ying Pun (return)',
-    name_zh: '上環・西營盤（回程）',
-    start_lat: 22.2851,
-    start_lng: 114.1555,
-    description: 'The last stretch home to the Whitty Street Tram Depot.',
-    prayers: [
-      ['Tram drivers and depot staff', 'Thanks for the drivers and staff who keep the "ding ding" running — safety, rest and blessing.'],
-      ['Young families', 'For young families in the western district — that homes would be places of love and patience.'],
-      ['The year ahead', 'Thanksgiving for this evening and blessing on Hong Kong in the year ahead.'],
+      ['Patients and those beside them', 'For compassionate treatment, wise decisions and strength for patients, families and healthcare teams. For people to have someone dependable alongside them.'],
+      ['People affected by gambling', 'For people across Hong Kong facing gambling-related harm: trustworthy help and support towards recovery. For affected families: financial safety, appropriate advice and care of their own.'],
     ],
   },
 ];

@@ -135,6 +135,16 @@ export function buildDistrictSpans(
       return { id: d.id, start };
     })
     .sort((a, b) => a.start - b.start);
+  // Return journey: the same neighbourhoods in reverse. Heading back, each district begins where the
+  // next one (outbound) began, so snap those boundary points again, further along the route.
+  const ordered = [...districts].sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0));
+  for (let k = ordered.length - 2; k >= 0 && hint !== null; k--) {
+    const b = ordered[k + 1];
+    const along: number = snapToRoute(route, [b.start_lat, b.start_lng], hint).along;
+    if (along <= hint) continue;
+    hint = along;
+    starts.push({ id: ordered[k].id, start: along });
+  }
   return starts.map((s, i) => ({
     id: s.id,
     start: i === 0 ? 0 : s.start,
