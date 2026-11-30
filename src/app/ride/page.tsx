@@ -78,7 +78,10 @@ export default function RoutePage() {
   const route = useMemo(() => buildRouteIndex(TRAM_ROUTE), []);
   const spans = useMemo(() => buildDistrictSpans(route, districts), [route, districts]);
   const ordered = useMemo(
-    () => spans.map((s) => districts.find((d) => d.id === s.id)).filter((d): d is District => !!d),
+    () =>
+      [...new Set(spans.map((s) => s.id))]
+        .map((id) => districts.find((d) => d.id === id))
+        .filter((d): d is District => !!d),
     [spans, districts],
   );
 
@@ -147,7 +150,14 @@ export default function RoutePage() {
   const currentId = override ?? locationDistrictId;
   const currentIndex = ordered.findIndex((d) => d.id === currentId);
   const current = currentIndex >= 0 ? ordered[currentIndex] : null;
-  const next = currentIndex >= 0 ? (ordered[currentIndex + 1] ?? null) : (ordered[0] ?? null);
+  let next: District | null;
+  if (!override && along !== null) {
+    const spanIndex = spans.findIndex((s) => along! >= s.start && along! < s.end);
+    const nextSpan = spanIndex >= 0 ? spans[spanIndex + 1] : undefined;
+    next = nextSpan ? (districts.find((d) => d.id === nextSpan.id) ?? null) : null;
+  } else {
+    next = currentIndex >= 0 ? (ordered[currentIndex + 1] ?? null) : (ordered[0] ?? null);
+  }
 
   let sourceLabel = '';
   if (override) sourceLabel = 'Set by the host';
@@ -301,6 +311,20 @@ export default function RoutePage() {
             </div>
           );
         })}
+      </section>
+
+      <section className="card space-y-3">
+        <p className="eyebrow">To close</p>
+        <h3 className="text-2xl">A prayer for the city we share</h3>
+        <p className="text-base leading-relaxed text-ink-700 dark:text-ink-300">
+          Father, thank You for Hong Kong and the people who keep it moving. Thank You for the tram staff, for
+          everyone making this evening possible, and for the joy of celebrating Jesus together.
+        </p>
+        <p className="text-base leading-relaxed text-ink-700 dark:text-ink-300">
+          Be close to those for whom this Christmas carries grief or uncertainty. Help us and our churches to offer
+          patient friendship, practical care and the hope of Jesus with gentleness. As we return to our routines and
+          look towards a new year, teach us to love our neighbours with attention and generosity. Amen.
+        </p>
       </section>
     </div>
   );
