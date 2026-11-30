@@ -489,13 +489,65 @@ Holy for[G]ever
     id: sid(9),
     title: '我向祢禱告',
     author: null,
-    song_key: null,
+    song_key: 'E',
     score_url: null,
     sort_order: 9,
     session: '💛 03 · Hope to Carry Home',
     chordpro: `{title: 我向祢禱告}
+{key: E}
 
-{comment: Lyrics and chords to be added by an admin (licensed song).}
+{start_of_verse: Verse 1}
+[E]祢是我神 是我的[A]依傍
+[F#m]在我無助困苦中 [B]祢在細聽察[E]看
+[A]是我磐石[B]與拯救 [G#m]是我高臺[C#m]與詩歌
+[A]祢體恤我 [B]祢保守我
+{end_of_verse}
+
+{start_of_verse: Verse 2}
+[E]祢是我神 是我的[Amaj7]依傍
+[F#m]在我無助困苦中 [B]祢在細聽察[E]看
+[Amaj7]是我能力[B7/D#]與保障 [G#m7]是我盾牌[C#m7]與幫助
+[F#m]祢應許我 [Dmaj7]祢在掌舵 [B] [B7]
+{end_of_verse}
+
+{start_of_chorus: Chorus 1}
+我向[E]祢禱告 縱使我[G#m7]軟弱
+我雖[C#m7]失信 祢仍[Bm]然可[E]信
+面對的[Amaj7]山嶺那麼[B]高
+路徑[G#m7]艱難如[C#m7]沒去路
+但[F#m]信靠祢 祢定會[B]開路
+{end_of_chorus}
+
+{start_of_chorus: Chorus 2}
+向世[E]界宣告 祢是我[G#m7]盼望
+我心[C#m7]相信 靠著[Bm]祢(終會)得[E7]勝
+讓祢的[A]手替我[B]爭戰
+奉[G#m7]祢的名成[C#m7]就美事
+一心[F#m7]倚靠祢 遵行祢[A/B]旨意 (神蹟必可看見)
+{end_of_chorus}
+
+{start_of_bridge: Bridge}
+[A]我看著[B/A]眾山嶺 [G#m7]吩咐它們[C#m7]挪開
+在[A]祢並沒[B]有難成的[E]事
+[A]祢教導[B/A]我禱告 [G#m7]要帶著信心[C#m7]宣告 (要帶著權柄宣告)
+相[A]信祢定[F#m7]會聽[B]到
+{end_of_bridge}
+
+{comment: 升key (Key of F)}
+
+{start_of_chorus: Chorus 2}
+向世[F]界宣告 祢是我[Am]盼望
+我心[Dm7]相信 靠著[Cm]祢(終會)得[F]勝
+讓祢的[Bb]手替我[C]爭戰
+奉[Am]祢的名成[Dm]就美事
+一心[Bb]倚靠祢 遵行祢[C]旨意 (神蹟必可看見)
+{end_of_chorus}
+
+{start_of_verse: Coda}
+讓祢的[Bb]手替我[C7]爭戰
+奉[Am7]祢的名成[Dm]就美事
+只[Gm7]想看見 我只[C]想看見 祢[Bb/C]旨意彰[F]顯
+{end_of_verse}
 `,
   },
   {
