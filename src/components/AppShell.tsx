@@ -8,10 +8,10 @@ import { useWakeLock } from '@/lib/useWakeLock';
 import { NowSinging } from '@/components/NowSinging';
 
 const TABS = [
-  { href: '/leaflet', label: 'Leaflet', icon: '✦' },
+  { href: '/leaflet', label: 'Guide', icon: '✦' },
   // Not "/route": Next.js reserves a trailing `route` segment for route handlers.
   { href: '/ride', label: 'Route', icon: '🚋' },
-  { href: '/songs', label: 'Songs', icon: '🎵' },
+  { href: '/songs', label: 'Sing', icon: '🎵' },
   { href: '/people', label: 'People', icon: '👥' },
   { href: '/me', label: 'Me', icon: '🙂' },
 ];
