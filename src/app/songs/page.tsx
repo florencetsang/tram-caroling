@@ -2,6 +2,17 @@
 
 import Link from 'next/link';
 import { useStore } from '@/lib/store';
+import SessionEmblem, { parseSession } from '@/components/SessionEmblem';
+
+function SessionHeading({ session }: { session: string }) {
+  const { num, label } = parseSession(session);
+  return (
+    <h3 className="flex items-center gap-3 pb-1 pt-4 font-serif text-xl italic text-gold-600 dark:text-gold-400">
+      <SessionEmblem num={num} className="h-8 w-8 shrink-0 text-[#785D2C] dark:text-[#C6A86F]" />
+      {label}
+    </h3>
+  );
+}
 
 export default function SongsPage() {
   const { songs, eventState, loading } = useStore();
@@ -28,7 +39,7 @@ export default function SongsPage() {
         {songs.map((s, i) => (
           <li key={s.id}>
             {s.session && s.session !== songs[i - 1]?.session && (
-              <h3 className="pb-1 pt-4 font-serif text-xl italic text-gold-600 dark:text-gold-400">{s.session}</h3>
+              <SessionHeading session={s.session} />
             )}
             <Link href={`/songs/${s.id}`} className="card flex items-center gap-3">
               <span className="numeral w-7 text-right text-lg">{String(i + 1).padStart(2, '0')}</span>

@@ -70,9 +70,13 @@ export default function TramMap({
     const layer = routeLayer.current;
     if (!L || !layer) return;
     layer.clearLayers();
+    const firstIndex = new Map<string, number>();
+    spans.forEach((s) => {
+      if (!firstIndex.has(s.id)) firstIndex.set(s.id, firstIndex.size);
+    });
     // Draw the current district last so it sits on top where the outbound and return legs overlap.
     const order = spans
-      .map((span, i) => ({ span, i }))
+      .map((span) => ({ span, i: firstIndex.get(span.id) ?? 0 }))
       .sort((a, b) => Number(a.span.id === currentDistrictId) - Number(b.span.id === currentDistrictId));
     order.forEach(({ span, i }) => {
       const isCurrent = span.id === currentDistrictId;
