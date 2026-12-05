@@ -339,7 +339,7 @@ function GroupReasonEditor({ groupNo, saved, onSave }: { groupNo: number; saved:
       </label>
       <textarea
         id={`reason-${groupNo}`}
-        className="input min-h-[6rem] w-full text-sm"
+        className="input min-h-[6rem] w-full"
         maxLength={2000}
         value={text}
         onChange={(e) => setText(e.target.value)}
