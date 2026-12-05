@@ -329,10 +329,37 @@ function shuffle<T>(arr: T[]): T[] {
   return a;
 }
 
+function GroupReasonEditor({ groupNo, saved, onSave }: { groupNo: number; saved: string; onSave: (text: string) => void }) {
+  const [text, setText] = useState(saved);
+  useEffect(() => setText(saved), [saved]);
+  return (
+    <div className="space-y-1">
+      <label className="label" htmlFor={`reason-${groupNo}`}>
+        Why paired (shown to this pair)
+      </label>
+      <textarea
+        id={`reason-${groupNo}`}
+        className="input min-h-[6rem] w-full"
+        maxLength={2000}
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+      />
+      <button className="btn-secondary px-3 py-1 text-sm" disabled={text.trim() === saved} onClick={() => onSave(text)}>
+        {text.trim() === saved && saved ? 'Saved' : 'Save reason'}
+      </button>
+    </div>
+  );
+}
+
 function PrayerPartnerSection({ roster, run }: { roster: RosterEntry[]; run: Run }) {
-  const { eventState, updateEventState, addPrayerGroups, removePrayerGroup } = useStore();
+  const { eventState, updateEventState, addPrayerGroups, removePrayerGroup, loadGroupReasons, setGroupReason } = useStore();
   const [picked, setPicked] = useState<string[]>([]);
   const [showCards, setShowCards] = useState(false);
+  const [reasons, setReasons] = useState<Record<number, string>>({});
+
+  useEffect(() => {
+    run(async () => setReasons(await loadGroupReasons()));
+  }, [loadGroupReasons, run]);
 
   const groups = useMemo(() => {
     const m = new Map<number, RosterEntry[]>();
@@ -383,11 +410,28 @@ function PrayerPartnerSection({ roster, run }: { roster: RosterEntry[]; run: Run
           Pairs ({groups.length}) · {unpaired.length} unpaired
         </p>
         {groups.map(([no, members]) => (
-          <div key={no} className="flex items-center gap-2 rounded-xl bg-ink-100 px-3 py-2 dark:bg-ink-900">
-            <span className="flex-1">{members.map((m) => m.profile.display_name).join(' · ')}</span>
-            <button className="text-sm text-ink-500 underline" onClick={() => run(() => removePrayerGroup(no))}>
-              Unpair
-            </button>
+          <div key={no} className="space-y-2 rounded-xl bg-ink-100 px-3 py-2 dark:bg-ink-900">
+            <div className="flex items-center gap-2">
+              <span className="flex-1">{members.map((m) => m.profile.display_name).join(' · ')}</span>
+              <button className="text-sm text-ink-500 underline" onClick={() => run(() => removePrayerGroup(no))}>
+                Unpair
+              </button>
+            </div>
+            <GroupReasonEditor
+              groupNo={no}
+              saved={reasons[no] ?? ''}
+              onSave={(text) =>
+                run(async () => {
+                  await setGroupReason(no, text);
+                  setReasons((current) => {
+                    const next = { ...current };
+                    if (text.trim()) next[no] = text.trim();
+                    else delete next[no];
+                    return next;
+                  });
+                })
+              }
+            />
           </div>
         ))}
       </div>
