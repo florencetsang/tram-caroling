@@ -25,9 +25,12 @@ export function ProfileFacts({ profile }: { profile: Profile }) {
   );
 }
 
+const PAIRING_INTRO =
+  'We chose these prayer companions with care, looking for reasons you might feel at ease getting acquainted: shared interests, personality preferences and details that stood out in your responses. Each introduction is an opportunity for Christian fellowship—to hear a little of someone’s story, offer encouragement and pray for one another tonight.';
+
 /** The signed-in participant's prayer partner(s), revealed once a host starts the session. */
 export function MyPrayerPartners() {
-  const { user, partners, eventState } = useStore();
+  const { user, partners, partnerReason, eventState } = useStore();
   if (!user) return null;
   if (!eventState.prayer_partners_on) {
     return (
@@ -46,6 +49,18 @@ export function MyPrayerPartners() {
   return (
     <section className="card space-y-4 border-2 border-gold-500">
       <h3 className="text-xl">🙏 Your prayer partner{partners.length > 1 ? 's' : ''}</h3>
+      <p className="text-sm text-ink-500">{PAIRING_INTRO}</p>
+
+      {/*<div className="space-y-2 rounded-xl bg-ink-100 p-3 text-sm dark:bg-ink-900">*/}
+      {/*  <p>{PAIRING_INTRO}</p>*/}
+      {/*  {partnerReason && (*/}
+      {/*    <div>*/}
+      {/*      <p className="label">Why you were paired</p>*/}
+      {/*      <p className="whitespace-pre-line">{partnerReason}</p>*/}
+      {/*    </div>*/}
+      {/*  )}*/}
+      {/*</div>*/}
+
       {partners.map(({ profile, card }) => (
         <div key={profile.id} className="space-y-3">
           <Link href={`/people/${profile.id}`} className="flex items-center gap-3">
@@ -60,6 +75,12 @@ export function MyPrayerPartners() {
             <p className="label">Please pray for</p>
             <p className="whitespace-pre-line">{card?.prayer_request || '—'}</p>
           </div>
+          {partnerReason && (
+              <div>
+                <p className="label">Why you were paired</p>
+                <p className="whitespace-pre-line">{partnerReason}</p>
+              </div>
+          )}
         </div>
       ))}
     </section>
