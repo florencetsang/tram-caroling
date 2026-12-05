@@ -49,6 +49,8 @@ interface StoreValue {
   myCard: PrayerCard | null;
   /** My prayer partner(s); empty until a host starts the prayer partner session. */
   partners: PrayerPartner[];
+  /** Why my prayer group was matched; null if the hosts haven't written one. */
+  partnerReason: string | null;
   isAdmin: boolean;
   updateEventState(patch: EventStatePatch): Promise<void>;
   saveProfile(input: ProfileInput): Promise<void>;
@@ -63,6 +65,9 @@ interface StoreValue {
   removeParticipant(profileId: string): Promise<void>;
   addPrayerGroups(groups: string[][]): Promise<void>;
   removePrayerGroup(groupNo: number): Promise<void>;
+  /** Reasons keyed by group number. */
+  loadGroupReasons(): Promise<Record<number, string>>;
+  setGroupReason(groupNo: number, reason: string): Promise<void>;
 }
 
 const StoreContext = createContext<StoreValue | null>(null);
@@ -162,6 +167,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [sbMe, setSbMe] = useState<Profile | null>(null);
   const [sbCard, setSbCard] = useState<PrayerCard | null>(null);
   const [sbPartners, setSbPartners] = useState<PrayerPartner[]>([]);
+  const [sbReason, setSbReason] = useState<string | null>(null);
+  const [demoReasons, setDemoReasons] = useState<Record<number, string>>({});
 
   // Demo-mode people data (everything lives in localStorage).
   const [demoRoster, setDemoRosterRaw] = useState<RosterEntry[]>([]);
@@ -380,8 +387,16 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       : [];
     if (!ids.length) {
       setSbPartners([]);
+      setSbReason(null);
       return;
     }
+    const { data: reasonRow } = await sb
+      .from('prayer_group_reasons')
+      .select('reason')
+      .eq('event_id', EVENT_ID)
+      .eq('group_no', mine!.group_no)
+      .maybeSingle();
+    setSbReason((reasonRow?.reason as string | undefined) ?? null);
     const [ps, cs] = await Promise.all([
       sb.from('profiles').select('*').in('id', ids),
       sb.from('prayer_cards').select('*').in('profile_id', ids),
@@ -399,6 +414,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     if (demo) return;
     if (!profileId || !partnersOn) {
       setSbPartners([]);
+      setSbReason(null);
       return;
     }
     loadPartners(profileId);
@@ -427,6 +443,12 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       .map((r) => ({ profile: r.profile, card: r.card }))
       .sort((a, b) => byName(a.profile, b.profile));
   }, [demo, sbPartners, partnersOn, myEntry, demoRoster]);
+
+  const partnerReason: string | null = demo
+    ? partnersOn && myEntry?.group_no != null
+      ? demoReasons[myEntry.group_no] ?? null
+      : null
+    : sbReason;
 
   const profiles = useMemo(() => {
     if (demo) return demoRoster.map((r) => r.profile).filter((p) => p.visible).sort(byName);
@@ -702,13 +724,46 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     async (groupNo: number) => {
       if (demo) {
         setDemoRoster(demoRosterRef.current.map((r) => (r.group_no === groupNo ? { ...r, group_no: null } : r)));
+        setDemoReasons(({ [groupNo]: _removed, ...rest }) => rest);
         return;
       }
       const sb = getSupabase()!;
       const { error: err } = await sb.from('prayer_partners').delete().eq('event_id', EVENT_ID).eq('group_no', groupNo);
       if (err) throw new Error(err.message);
+      const { error: reasonErr } = await sb
+        .from('prayer_group_reasons')
+        .delete()
+        .eq('event_id', EVENT_ID)
+        .eq('group_no', groupNo);
+      if (reasonErr) throw new Error(reasonErr.message);
     },
     [demo, setDemoRoster],
+  );
+
+  const loadGroupReasons = useCallback(async (): Promise<Record<number, string>> => {
+    if (demo) return demoReasons;
+    const sb = getSupabase()!;
+    const { data, error: err } = await sb.from('prayer_group_reasons').select('group_no, reason').eq('event_id', EVENT_ID);
+    if (err) throw new Error(err.message);
+    return Object.fromEntries((data ?? []).map((r) => [r.group_no as number, r.reason as string]));
+  }, [demo, demoReasons]);
+
+  const setGroupReason = useCallback(
+    async (groupNo: number, reason: string) => {
+      const text = reason.trim();
+      if (demo) {
+        setDemoReasons(({ [groupNo]: _old, ...rest }) => (text ? { ...rest, [groupNo]: text } : rest));
+        return;
+      }
+      const sb = getSupabase()!;
+      const { error: err } = text
+        ? await sb
+            .from('prayer_group_reasons')
+            .upsert({ event_id: EVENT_ID, group_no: groupNo, reason: text, updated_at: new Date().toISOString() })
+        : await sb.from('prayer_group_reasons').delete().eq('event_id', EVENT_ID).eq('group_no', groupNo);
+      if (err) throw new Error(err.message);
+    },
+    [demo],
   );
 
   const value: StoreValue = {
@@ -724,6 +779,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     myProfile,
     myCard,
     partners,
+    partnerReason,
     isAdmin,
     updateEventState,
     saveProfile,
@@ -737,6 +793,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     removeParticipant,
     addPrayerGroups,
     removePrayerGroup,
+    loadGroupReasons,
+    setGroupReason,
   };
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
