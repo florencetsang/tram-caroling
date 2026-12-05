@@ -48,16 +48,21 @@ export function MyPrayerPartners() {
   }
   return (
     <section className="card space-y-4 border-2 border-gold-500">
+
+      <p className="text-sm text-ink-500">{PAIRING_INTRO}</p>
       <h3 className="text-xl">🙏 Your prayer partner{partners.length > 1 ? 's' : ''}</h3>
-      <div className="space-y-2 rounded-xl bg-ink-100 p-3 text-sm dark:bg-ink-900">
-        <p>{PAIRING_INTRO}</p>
-        {partnerReason && (
-          <div>
-            <p className="label">Why you were paired</p>
-            <p className="whitespace-pre-line">{partnerReason}</p>
-          </div>
-        )}
-      </div>
+
+
+      {/*<div className="space-y-2 rounded-xl bg-ink-100 p-3 text-sm dark:bg-ink-900">*/}
+      {/*  <p>{PAIRING_INTRO}</p>*/}
+      {/*  {partnerReason && (*/}
+      {/*    <div>*/}
+      {/*      <p className="label">Why you were paired</p>*/}
+      {/*      <p className="whitespace-pre-line">{partnerReason}</p>*/}
+      {/*    </div>*/}
+      {/*  )}*/}
+      {/*</div>*/}
+
       {partners.map(({ profile, card }) => (
         <div key={profile.id} className="space-y-3">
           <Link href={`/people/${profile.id}`} className="flex items-center gap-3">
@@ -72,6 +77,12 @@ export function MyPrayerPartners() {
             <p className="label">Please pray for</p>
             <p className="whitespace-pre-line">{card?.prayer_request || '—'}</p>
           </div>
+          {partnerReason && (
+              <div>
+                <p className="label">Why you were paired</p>
+                <p className="whitespace-pre-line">{partnerReason}</p>
+              </div>
+          )}
         </div>
       ))}
     </section>
