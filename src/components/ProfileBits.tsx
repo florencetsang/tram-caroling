@@ -48,10 +48,8 @@ export function MyPrayerPartners() {
   }
   return (
     <section className="card space-y-4 border-2 border-gold-500">
-
-      <p className="text-sm text-ink-500">{PAIRING_INTRO}</p>
       <h3 className="text-xl">🙏 Your prayer partner{partners.length > 1 ? 's' : ''}</h3>
-
+      <p className="text-sm text-ink-500">{PAIRING_INTRO}</p>
 
       {/*<div className="space-y-2 rounded-xl bg-ink-100 p-3 text-sm dark:bg-ink-900">*/}
       {/*  <p>{PAIRING_INTRO}</p>*/}
