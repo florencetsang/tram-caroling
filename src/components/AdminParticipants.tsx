@@ -122,7 +122,7 @@ function ImportSection({ roster, run }: { roster: RosterEntry[]; run: Run }) {
       <input
         type="file"
         accept=".xlsx,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-        className="block w-full text-sm"
+        className="block w-full"
         onChange={(e) => {
           onFile(e.target.files?.[0]);
           e.target.value = '';
@@ -339,7 +339,7 @@ function GroupReasonEditor({ groupNo, saved, onSave }: { groupNo: number; saved:
       </label>
       <textarea
         id={`reason-${groupNo}`}
-        className="input min-h-[6rem] w-full text-sm"
+        className="input min-h-[6rem] w-full"
         maxLength={2000}
         value={text}
         onChange={(e) => setText(e.target.value)}
