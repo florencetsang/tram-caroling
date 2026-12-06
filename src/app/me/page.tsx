@@ -247,7 +247,6 @@ export default function MePage() {
       <h2 className="text-3xl">Me</h2>
       {user ? (
         <>
-          <MyPrayerPartners />
           <ProfileEditor />
           <PrayerCardView />
         </>

@@ -20,6 +20,12 @@
   h3 {
     @apply font-serif font-medium tracking-tight;
   }
+  /* Prevent iOS focus zoom without disabling pinch-to-zoom. */
+  input,
+  textarea,
+  select {
+    font-size: max(16px, 1em);
+  }
 }
 
 @layer components {
