@@ -67,7 +67,6 @@ const EMPTY_PROFILE: ProfileInput = {
   day_off: '',
   mbti: '',
   socials: {},
-  visible: true,
 };
 
 function ProfileEditor() {
@@ -78,7 +77,7 @@ function ProfileEditor() {
 
   useEffect(() => {
     if (myProfile) {
-      const { id: _id, ...rest } = myProfile;
+      const { id: _id, visible: _visible, ...rest } = myProfile;
       setForm({
         ...rest,
         bio: rest.bio ?? '',
@@ -174,10 +173,6 @@ function ProfileEditor() {
         <label className="block">
           <span className="label">About me (optional)</span>
           <textarea className="input min-h-24" value={form.bio ?? ''} onChange={(e) => set('bio', e.target.value)} maxLength={500} />
-        </label>
-        <label className="flex items-center gap-3">
-          <input type="checkbox" className="h-5 w-5 accent-tram-700" checked={form.visible} onChange={(e) => set('visible', e.target.checked)} />
-          <span>Show me in the participants list</span>
         </label>
       </div>
 

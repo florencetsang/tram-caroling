@@ -10,8 +10,8 @@ carols and praying for each district they pass.
 | --- | --- |
 | **Route** (`/ride`) | Leaflet + OpenStreetMap map of the tram line, split into districts. Each phone uses its own GPS, snaps to the tram line and shows the **current district and its prayer items**, plus a preview of the next one. A host "district override" wins over GPS. A **Simulate** mode lets you scrub/play along the route for testing. |
 | **Songs** | Song list and song pages with lyrics + chords (ChordPro), show/hide chords, transpose, adjustable text size and optional score (PDF/image). The **current song and section** chosen by the host is pinned in a live banner on every screen and highlighted in the lyrics. |
-| **People** | Participant list (signed-in users only) and profile pages (gender, ideal day off, MBTI, opt-in social links). Shows your prayer partner once the session has started. |
-| **Me** | Sign in with a personal **sign-in ID** (e.g. `ABCD-EFGH`, sent to each participant before the event) and profile editing: name, photo, church/group, gender, MBTI, bio, social accounts, visibility (ideal day off is shown read-only from the registration form), plus your private prayer-partner card (conversation starter + prayer request; read-only, set from the form import). |
+| **People** | All participants are listed (signed-in users only), with profile pages (gender, ideal day off, MBTI, opt-in social links). Shows your prayer partner once the session has started. |
+| **Me** | Sign in with a personal **sign-in ID** (e.g. `ABCD-EFGH`, sent to each participant before the event) and profile editing: name, photo, church/group, gender, MBTI, bio, social accounts (ideal day off is shown read-only from the registration form), plus your private prayer-partner card (conversation starter + prayer request; read-only, set from the form import). Participants cannot hide themselves from the list. |
 | **Admin** | Host controls (visible to admins): set current song + section, override the district for everyone, broadcast an announcement; import form responses (.xlsx/.csv) or add participants manually, copy/download sign-in IDs; pair prayer partners and **start the prayer partner session**. |
 
 Also: dark mode, large readable text, "Keep screen on" (Screen Wake Lock), installable PWA with a
@@ -75,6 +75,11 @@ and host changes sync live between tabs of the same browser (open `/admin` in on
    can't edit it), and a response whose name matches a participant without form
    data (e.g. a host) fills in that profile.
 
+For existing deployments, apply `supabase/migrations/20261208000000_lock_profile_visibility.sql`
+with the updated app. It sets all existing profiles to `visible = true` (including previous opt-outs),
+enforces visibility for future profiles, and prevents participants from changing it. Older open
+clients may need to reload before saving profile edits.
+
 ### Data model
 
 | Table | Purpose | Access (RLS) |
@@ -84,7 +89,7 @@ and host changes sync live between tabs of the same browser (open `/admin` in on
 | `prayer_items` | Prayer items per district | read: everyone · write: admins |
 | `songs` | Title, author, key, ChordPro text, score URL | read: everyone · write: admins |
 | `event_state` | Live state: current song/section, district override, announcement, `prayer_partners_on` (Realtime) | read: everyone · write: admins |
-| `profiles` | Participant: display name, avatar, bio, church, gender, day off, MBTI, `socials` JSON, `visible`, `form_key` (import dedupe) | read: signed-in participants (visible + own + partners) · write: own row (hosts add/remove via RPC) |
+| `profiles` | Participant: display name, avatar, bio, church, gender, day off, MBTI, `socials` JSON, `visible` (always true), `form_key` (import dedupe) | read: signed-in participants · write: own editable fields (not day off or visibility; hosts add/remove via RPC) |
 | `sign_in_codes` | One sign-in ID per participant | read: admins only |
 | `profile_logins` | Which auth user (device) is signed in as which participant | read: self · write: `claim_sign_in` RPC |
 | `event_roles` | `admin` / `participant` per participant per event | read: self/admins · write: admins |

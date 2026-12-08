@@ -27,7 +27,7 @@ import {
 } from '@/lib/types';
 
 export type EventStatePatch = Partial<Omit<EventState, 'updated_at'>>;
-export type ProfileInput = Omit<Profile, 'id'>;
+export type ProfileInput = Omit<Profile, 'id' | 'visible'>;
 export type PrayerCardInput = Omit<PrayerCard, 'profile_id'>;
 export interface ImportResult {
   added: number;
@@ -183,10 +183,15 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const demoRosterRef = useRef(demoRoster);
   const setDemoRoster = useCallback((r: RosterEntry[], broadcast = true) => {
-    demoRosterRef.current = r;
-    setDemoRosterRaw(r);
+    const roster = r.map((entry) =>
+      entry.profile.visible === true ? entry : { ...entry, profile: { ...entry.profile, visible: true } },
+    );
+    demoRosterRef.current = roster;
+    setDemoRosterRaw(roster);
+    if (broadcast || roster.some((entry, i) => entry !== r[i])) {
+      writeJSON(KEYS.demoRoster, roster);
+    }
     if (broadcast) {
-      writeJSON(KEYS.demoRoster, r);
       channelRef.current?.postMessage({ type: 'roster' });
     }
   }, []);
@@ -493,15 +498,15 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     async (input: ProfileInput) => {
       if (!user) throw new Error('Please sign in first.');
       if (demo) {
-        updateDemoEntry(user.profile_id, (r) => ({ ...r, profile: { ...input, id: user.profile_id } }));
+        updateDemoEntry(user.profile_id, (r) => ({ ...r, profile: { ...input, id: user.profile_id, visible: true } }));
         return;
       }
       const sb = getSupabase()!;
-      // day_off always comes from the registration form; participants can't change it.
-      const { day_off: _dayOff, ...editable } = input;
+      // Only participant-editable fields belong in the update payload.
+      const { display_name, avatar_url, bio, church, socials, gender, mbti } = input;
       const { error: err } = await sb
         .from('profiles')
-        .update({ ...editable, updated_at: new Date().toISOString() })
+        .update({ display_name, avatar_url, bio, church, socials, gender, mbti, updated_at: new Date().toISOString() })
         .eq('id', user.profile_id);
       if (err) throw new Error(err.message);
       await loadPeople(user.profile_id);
