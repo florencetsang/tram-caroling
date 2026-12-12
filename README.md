@@ -108,7 +108,10 @@ For the MVP, edit districts, prayer items and songs in the Supabase **Table Edit
   outbound `sort_order`; on the return leg the app reuses the same districts in reverse, each
   starting where the next one began outbound.
 - **Songs:** paste ChordPro into `chordpro`. For a score, upload a PDF/image to the `scores` bucket
-  and paste its public URL into `score_url`.
+  and paste its public URL into `score_url`. Only upload editions cleared for public redistribution.
+  PDF scores display inline, one page after another. Bundled scores are available for Hark!, Angels
+  We Have Heard on High, The First Noel, and Silent Night, and open on the Score tab by default;
+  Lyrics remains available.
 - **Route geometry:** `src/data/route.ts` (approximate tram centre-line; refine if needed).
 
 ## Deploy to Vercel

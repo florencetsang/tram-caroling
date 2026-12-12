@@ -11,22 +11,27 @@ function PdfPage({
   pageNumber,
   width,
   onVisible,
+  label,
 }: {
   doc: PDFDocumentProxy;
   pageNumber: number;
   width: number;
   onVisible: (n: number) => void;
+  label: string;
 }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [aspect, setAspect] = useState(1.414);
   const [near, setNear] = useState(pageNumber <= 2);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
     doc.getPage(pageNumber).then((page) => {
       const vp = page.getViewport({ scale: 1 });
       if (!cancelled) setAspect(vp.height / vp.width);
+    }).catch(() => {
+      if (!cancelled) setFailed(true);
     });
     return () => {
       cancelled = true;
@@ -60,6 +65,7 @@ function PdfPage({
     if (!near || !width || !canvasRef.current) return;
     let cancelled = false;
     let task: { cancel: () => void; promise: Promise<void> } | null = null;
+    setFailed(false);
     doc.getPage(pageNumber).then((page) => {
       if (cancelled || !canvasRef.current) return;
       const base = page.getViewport({ scale: 1 });
@@ -69,9 +75,11 @@ function PdfPage({
       canvas.width = Math.floor(viewport.width);
       canvas.height = Math.floor(viewport.height);
       const ctx = canvas.getContext('2d');
-      if (!ctx) return;
+      if (!ctx) throw new Error('Canvas rendering is unavailable');
       task = page.render({ canvasContext: ctx, viewport });
-      task.promise.catch(() => undefined);
+      return task.promise;
+    }).catch(() => {
+      if (!cancelled) setFailed(true);
     });
     return () => {
       cancelled = true;
@@ -86,12 +94,13 @@ function PdfPage({
       className="mx-auto overflow-hidden rounded-sm bg-white shadow-lg ring-1 ring-ink-900/10 dark:ring-gold-500/20"
       style={{ width, height: width * aspect }}
     >
-      <canvas ref={canvasRef} className="block h-full w-full" aria-label={`Leaflet page ${pageNumber}`} />
+      {failed && <p className="p-3 text-center text-ink-950">Couldn&apos;t display page {pageNumber}.</p>}
+      <canvas ref={canvasRef} className={failed ? 'hidden' : 'block h-full w-full'} aria-label={`${label} page ${pageNumber}`} />
     </div>
   );
 }
 
-export default function PdfReader({ src }: { src: string }) {
+export default function PdfReader({ src, label = 'leaflet' }: { src: string; label?: string }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [doc, setDoc] = useState<PDFDocumentProxy | null>(null);
   const [error, setError] = useState(false);
@@ -176,18 +185,18 @@ export default function PdfReader({ src }: { src: string }) {
       <div ref={containerRef} className="w-full">
         {error ? (
           <div className="card text-center">
-            <p className="mb-3">Couldn&apos;t display the leaflet here.</p>
+            <p className="mb-3">Couldn&apos;t display the {label} here.</p>
             <a href={src} target="_blank" rel="noopener" className="btn-primary">
               Open the PDF
             </a>
           </div>
         ) : !doc ? (
-          <p className="py-16 text-center serif-italic text-ink-500 dark:text-ink-400">Loading leaflet…</p>
+          <p className="py-16 text-center serif-italic text-ink-500 dark:text-ink-400">Loading {label}…</p>
         ) : (
           <div className={`space-y-4 ${zoom > 1 ? '-mx-4 overflow-x-auto px-4' : ''}`}>
             {pageWidth > 0 &&
               Array.from({ length: numPages }, (_, i) => (
-                <PdfPage key={i + 1} doc={doc} pageNumber={i + 1} width={pageWidth} onVisible={setCurrent} />
+                <PdfPage key={i + 1} doc={doc} pageNumber={i + 1} width={pageWidth} onVisible={setCurrent} label={label} />
               ))}
           </div>
         )}
