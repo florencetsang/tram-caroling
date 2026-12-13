@@ -98,27 +98,6 @@ God and [Am]sinners [D]recon[G]ciled!"
 $cp$
 ),
 (
-  '00000000-0000-0000-0003-000000000002', '00000000-0000-0000-0000-000000000001',
-  '我要全心讚美', null, 'F', 2, '🎄 01 · Christmas Joy',
-$cp${title: 我要全心讚美}
-{key: F}
-
-{start_of_verse: Verse}
-[F]全心感謝，[F/A]全心讚美，[Bbmaj7]進入祢的院。
-[Gm]全心頌讚，[Gm/F]獻上為祭，[Bb/C]是嘴唇的果[C7]子。
-[F]在祢裡面，[F/A]一無罣慮，[Bbmaj7]喜樂滿溢。
-[Gm]常常感謝，[Gm/F]不住禱告，[Bb/C]盼望在於[C7]祢。
-{end_of_verse}
-
-{start_of_chorus: Chorus}
-我要[F]全心讚美，[C/E]跳舞頌揚祢[Dm]名，
-在[Bb]祢殿中[Gm]一日勝過[Bb/C]在世上千[C]日；
-我要[F]全心讚美，[C/E]讚美還要[Dm]讚美不停，
-義人棚裡～歡呼聲永不[F]息～。
-{end_of_chorus}
-$cp$
-),
-(
   '00000000-0000-0000-0003-000000000003', '00000000-0000-0000-0000-000000000001',
   'Angels We Have Heard on High', 'Traditional French carol, tr. James Chadwick', 'F', 3, '🎄 01 · Christmas Joy',
 $cp${title: Angels We Have Heard on High}
@@ -151,133 +130,6 @@ Which in[C]spire your [F]heavenly [C]song?
 Him whose [C]birth the [F]angels [C]sing;
 [F]Come, adore on [C]bended [F]knee
 Christ the [C]Lord, the [F]newborn [C]King.
-{end_of_verse}
-
-{comment: Repeat chorus}
-$cp$
-),
-(
-  '00000000-0000-0000-0003-000000000004', '00000000-0000-0000-0000-000000000001',
-  '愛是不保留', null, 'F', 4, '🎄 01 · Christmas Joy',
-$cp${title: 愛是不保留}
-{key: F}
-
-{start_of_verse: Verse 1}
-常[F]聽說世界[Am]愛沒長久
-[Bb]哪裡有愛[Csus4]無盡[C]頭
-塵[Bb]俗的愛[C]只在乎[A7]曾擁[Dm]有
-[Bb]一刻燦爛[C]便要走
-{end_of_verse}
-
-{start_of_verse: Verse 2}
-而[F]我卻確信[Am]愛是恆久
-[Bb]碰到了你[C]已無別求
-無[Bb]從解釋[C]不可說[A7]明的[Dm]愛
-[Bb]千秋過[Gm7]後仍長[Csus4]存不[C]朽
-{end_of_verse}
-
-{start_of_chorus: Chorus}
-誰人[F]受痛苦[C]被懸掛[Dm]在木頭
-[Bb]至高的[F]愛盡見[Gm]於刺穿[C7]的手
-[Bb]看血在[C]流反映[Am]愛沒保[Dm]留
-持續[Bb]不死的[Bbm]愛到萬[Csus4]世不[C]休
-惟求[F]奉上生[C/E]命全歸[Dm]主所有
-[Bb]要將一[F]切盡獻[Gm]於我主[C7]的手
-[Bb]我已決[C]定今生[Am]再沒所[Dm]求
-惟望得[Bb]主稱讚[C]已足[F]夠
-{end_of_chorus}
-$cp$
-),
-(
-  '00000000-0000-0000-0003-000000000005', '00000000-0000-0000-0000-000000000001',
-  'Praise', null, 'A', 5, '🙌 02 · Wonder & Worship',
-$cp${title: Praise}
-{key: A}
-
-{start_of_verse: Intro}
-[A]Let everything that has breath
-Praise the Lord
-Praise the Lord
-{end_of_verse}
-
-{start_of_verse: Verse 1}
-I'll [A]praise in the valley
-[D]Praise on the [A]mountain
-I'll [E]praise when I'm sure
-[D]Praise when I'm [A]doubting
-I'll [A]praise when outnumbered
-[D]Praise when sur[A]rounded
-'Cause [E]praise is the [D]waters
-My enemies [A]drown in
-{end_of_verse}
-
-{start_of_verse: Pre-Chorus}
-As [E]long as I'm breathing
-[D]I've got a reason to
-{end_of_verse}
-
-{start_of_chorus: Chorus}
-[F#m]Pra-[D]ise the [A]Lord oh my [E]soul
-[F#m]Pra-[D]ise the [A]Lord oh my [E]soul
-[F#m]I won't be quiet
-[D]My God is alive
-[A]How could I [E]keep it inside
-{end_of_chorus}
-
-{start_of_verse: Verse 2}
-I'll [A]praise when I feel it
-I'll [D]praise when I [A]don't
-I'll [E]praise 'cause I [D]know
-You're still in con[A]trol
-'Cause my [A]praise is a weapon
-It's [D]more than a [A]sound
-My [E]praise is the [D]shout
-That brings Jericho [A]down
-{end_of_verse}
-
-{start_of_bridge: Bridge}
-I'll [A]praise 'cause You're sovereign
-[Bm]Praise 'cause You reign
-[C#m]Praise 'cause You rose
-And de[D]feated the grave
-I'll [A]praise 'cause You're faithful
-[Bm]Praise 'cause You're true
-[C#m]Praise 'cause there's nobody
-[D]Greater than You
-{end_of_bridge}
-$cp$
-),
-(
-  '00000000-0000-0000-0003-000000000006', '00000000-0000-0000-0000-000000000001',
-  'The First Noel', 'Traditional English carol', 'D', 6, '🙌 02 · Wonder & Worship',
-$cp${title: The First Noel}
-{subtitle: Traditional English carol}
-{key: D}
-
-{start_of_verse: Verse 1}
-The [D]first No[A]el the [D]angel [G]did [D]say
-Was to [G]certain poor [D]shepherds in [G]fields as they [A]lay;
-In [D]fields where [A]they [D]lay [G]keeping their [D]sheep,
-On a [G]cold winter's [D]night that [G]was [A]so [D]deep.
-{end_of_verse}
-
-{start_of_chorus: Chorus}
-No[D]el, No[A]el, No[D]el, No[G]-[D]el,
-[G]Born is the [D]King of [G]Is[A]ra[D]el.
-{end_of_chorus}
-
-{start_of_verse: Verse 2}
-They [D]looked [A]up and [D]saw a [G]star
-[D]Shining in the [G]east beyond [D]them far;
-And [D]to the [A]earth it [D]gave great [G]light,
-And [D]so it con[G]tinued both [D]day [A]and [D]night.
-{end_of_verse}
-
-{start_of_verse: Verse 3}
-Then [D]let us [A]all with [D]one ac[G]cord
-[D]Sing praises to our [G]heavenly [D]Lord,
-That [D]hath made [A]heaven and [D]earth of [G]nought,
-And [D]with His [G]blood man[D]kind [A]hath [D]bought.
 {end_of_verse}
 
 {comment: Repeat chorus}
@@ -317,12 +169,178 @@ $cp${title: Silent Night}
 [C]Jesus, [G7]Lord, at Thy [C]birth.
 {end_of_verse}
 $cp$
+)
+on conflict (id) do update set
+  title = excluded.title, author = excluded.author, song_key = excluded.song_key,
+  sort_order = excluded.sort_order, session = excluded.session, chordpro = excluded.chordpro;
+
+-- Song arrangements: run only this statement to refresh an existing event.
+insert into public.songs (id, event_id, title, author, song_key, sort_order, session, chordpro) values
+(
+  '00000000-0000-0000-0003-000000000002', '00000000-0000-0000-0000-000000000001',
+  '我要全心讚美', null, 'F', 2, '🎄 01 · Christmas Joy',
+$cp${title: 我要全心讚美}
+{key: F}
+{arrangement: Verse, Chorus, Verse, Chorus, Chorus}
+
+{start_of_verse: Verse}
+[F]全心感謝，[F/A]全心讚美，[Bbmaj7]進入祢的院。
+[Gm]全心頌讚，[Gm/F]獻上為祭，[Bb/C]是嘴唇的果[C7]子。
+[F]在祢裡面，[F/A]一無罣慮，[Bbmaj7]喜樂滿溢。
+[Gm]常常感謝，[Gm/F]不住禱告，[Bb/C]盼望在於[C7]祢。
+{end_of_verse}
+
+{start_of_chorus: Chorus}
+我要[F]全心讚美，[C/E]跳舞頌揚祢[Dm]名，
+在[Bb]祢殿中[Gm]一日勝過[Bb/C]在世上千[C]日；
+我要[F]全心讚美，[C/E]讚美還要[Dm]讚美不停，
+義人棚裡～歡呼聲永不[F]息～。
+{end_of_chorus}
+$cp$
+),
+(
+  '00000000-0000-0000-0003-000000000004', '00000000-0000-0000-0000-000000000001',
+  '愛是不保留', null, 'F', 4, '🎄 01 · Christmas Joy',
+$cp${title: 愛是不保留}
+{key: F}
+{arrangement: Verse 1, Verse 2, Chorus 1, Chorus 2, Chorus 1, Chorus 2, Chorus 2}
+
+{start_of_verse: Verse 1}
+常[F]聽說世界[Am]愛沒長久
+[Bb]哪裡有愛[Csus4]無盡[C]頭
+塵[Bb]俗的愛[C]只在乎[A7]曾擁[Dm]有
+[Bb]一刻燦爛[C]便要走
+{end_of_verse}
+
+{start_of_verse: Verse 2}
+而[F]我卻確信[Am]愛是恆久
+[Bb]碰到了你[C]已無別求
+無[Bb]從解釋[C]不可說[A7]明的[Dm]愛
+[Bb]千秋過[Gm7]後仍長[Csus4]存不[C]朽
+{end_of_verse}
+
+{start_of_chorus: Chorus 1}
+誰人[F]受痛苦[C]被懸掛[Dm]在木頭
+[Bb]至高的[F]愛盡見[Gm]於刺穿[C7]的手
+[Bb]看血在[C]流反映[Am]愛沒保[Dm]留
+持續[Bb]不死的[Bbm]愛到萬[Csus4]世不[C]休
+{end_of_chorus}
+
+{start_of_chorus: Chorus 2}
+惟求[F]奉上生[C/E]命全歸[Dm]主所有
+[Bb]要將一[F]切盡獻[Gm]於我主[C7]的手
+[Bb]我已決[C]定今生[Am]再沒所[Dm]求
+惟望得[Bb]主稱讚[C]已足[F]夠
+{end_of_chorus}
+$cp$
+),
+(
+  '00000000-0000-0000-0003-000000000005', '00000000-0000-0000-0000-000000000001',
+  'Praise', null, 'A', 5, '🙌 02 · Wonder & Worship',
+$cp${title: Praise}
+{key: A}
+{arrangement: Verse 1, Pre-Chorus, Chorus 1, Verse 2, Pre-Chorus, Chorus 2, Bridge, Chorus 2, Chorus 2}
+
+{start_of_verse: Verse 1}
+I'll [A]praise in the valley
+[D]Praise on the [A]mountain
+I'll [E]praise when I'm sure
+[D]Praise when I'm [A]doubting
+I'll [A]praise when outnumbered
+[D]Praise when sur[A]rounded
+'Cause [E]praise is the [D]waters
+My enemies [A]drown in
+{end_of_verse}
+
+{start_of_verse: Pre-Chorus}
+As [E]long as I'm breathing
+[D]I've got a reason to
+{end_of_verse}
+
+{start_of_chorus: Chorus 1}
+[F#m]Pra-[D]ise the [A]Lord oh my [E]soul
+[F#m]Pra-[D]ise the [A]Lord oh my [E]soul
+{end_of_chorus}
+
+{start_of_chorus: Chorus 2}
+[F#m]Pra-[D]ise the [A]Lord oh my [E]soul
+[F#m]Pra-[D]ise the [A]Lord oh my [E]soul
+[F#m]I won't be quiet
+[D]My God is alive
+[A]How could I [E]keep it inside
+{end_of_chorus}
+
+{start_of_verse: Verse 2}
+I'll [A]praise when I feel it
+I'll [D]praise when I [A]don't
+I'll [E]praise 'cause I [D]know
+You're still in con[A]trol
+'Cause my [A]praise is a weapon
+It's [D]more than a [A]sound
+My [E]praise is the [D]shout
+That brings Jericho [A]down
+{end_of_verse}
+
+{start_of_bridge: Bridge}
+I'll [A]praise 'cause You're sovereign
+[Bm]Praise 'cause You reign
+[C#m]Praise 'cause You rose
+And de[D]feated the grave
+I'll [A]praise 'cause You're faithful
+[Bm]Praise 'cause You're true
+[C#m]Praise 'cause there's nobody
+[D]Greater than You
+{end_of_bridge}
+$cp$
+),
+(
+  '00000000-0000-0000-0003-000000000006', '00000000-0000-0000-0000-000000000001',
+  'The First Noel', 'Traditional English carol', 'D', 6, '🙌 02 · Wonder & Worship',
+$cp${title: The First Noel}
+{subtitle: Traditional English carol}
+{key: D}
+{arrangement: Verse 1, Refrain, Verse 2, Refrain, Verse 3, Refrain, Verse 5, Refrain}
+
+{start_of_verse: Verse 1}
+The [D]first No[A]el the [D]angel [G]did [D]say
+Was to [G]certain poor [D]shepherds in [G]fields as they [A]lay;
+In [D]fields where [A]they [D]lay [G]keeping their [D]sheep,
+On a [G]cold winter's [D]night that [G]was [A]so [D]deep.
+{end_of_verse}
+
+{start_of_chorus: Refrain}
+No[D]el, No[A]el, No[D]el, No[G]-[D]el,
+[G]Born is the [D]King of [G]Is[A]ra[D]el.
+{end_of_chorus}
+
+{start_of_verse: Verse 2}
+They [D]looked [A]up and [D]saw a [G]star
+[D]Shining in the [G]east beyond [D]them far;
+And [D]to the [A]earth it [D]gave great [G]light,
+And [D]so it con[G]tinued both [D]day [A]and [D]night.
+{end_of_verse}
+
+{start_of_verse: Verse 3}
+And [D]by the [A]light of [D]that same [G]star
+[D]Three wise men came from [G]country [D]far;
+To [D]seek for a [A]King was [D]their in[G]tent,
+And to [D]follow the [G]star wher[D]e'er [A]it [D]went.
+{end_of_verse}
+
+{start_of_verse: Verse 5}
+Then [D]let us [A]all with [D]one ac[G]cord
+[D]Sing praises to our [G]heavenly [D]Lord,
+That [D]hath made [A]heaven and [D]earth of [G]nought,
+And [D]with His [G]blood man[D]kind [A]hath [D]bought.
+{end_of_verse}
+$cp$
 ),
 (
   '00000000-0000-0000-0003-000000000008', '00000000-0000-0000-0000-000000000001',
   'Holy Forever', null, 'G', 8, '🙌 02 · Wonder & Worship',
 $cp${title: Holy Forever}
 {key: G}
+{arrangement: Verse 1, Pre-Chorus, Chorus 1, Verse 2, Chorus 1, Chorus 2, Pre-Chorus, Pre-Chorus, Chorus 1, Chorus 2, Tag}
 
 {start_of_verse: Verse 1}
 [G]A thousand generations
@@ -333,7 +351,7 @@ And [G]all who've gone before us and
 Will [Em]sing the song of [D]ages to the [C]Lamb
 {end_of_verse}
 
-{start_of_verse: Pre-chorus}
+{start_of_verse: Pre-Chorus}
 Your [C]name is the highest
 Your [D]name is the greatest
 Your [Em]name stands above them [C]all
@@ -342,11 +360,14 @@ All [D]powers and positions
 Your [Em]name stands above them [Am]all
 {end_of_verse}
 
-{start_of_chorus}
+{start_of_chorus: Chorus 1}
 And the angels [C]cry, [D]Holy
 All creation [G]cries, [Em]Holy
 You are lifted [Am]high, [D]Holy
 Holy for[G]ever
+{end_of_chorus}
+
+{start_of_chorus: Chorus 2}
 Hear your people [C]sing, [D]Holy
 To the King of [G]Kings, [Em]Holy
 You will always [Am]be, [D]Holy
@@ -374,6 +395,11 @@ $cp$
   '我向祢禱告', null, 'E', 9, '💛 03 · Hope to Carry Home',
 $cp${title: 我向祢禱告}
 {key: E}
+{arrangement: Intro, Verse 1, Verse 2, Chorus 1, Chorus 2, Interlude 1, Interlude 2, Bridge 1, Bridge 2, Key Change, Raised Chorus, Ending}
+
+{start_of_verse: Intro}
+[E] [A] [E] [A]
+{end_of_verse}
 
 {start_of_verse: Verse 1}
 [E]祢是我神 是我的[A]依傍
@@ -402,27 +428,46 @@ $cp${title: 我向祢禱告}
 我心[C#m7]相信 靠著[Bm]祢(終會)得[E7]勝
 讓祢的[A]手替我[B]爭戰
 奉[G#m7]祢的名成[C#m7]就美事
-一心[F#m7]倚靠祢 遵行祢[A/B]旨意 (神蹟必可看見)
+一心[F#m7]倚靠祢 [B]遵行祢旨意
 {end_of_chorus}
 
-{start_of_bridge: Bridge}
+{start_of_verse: Interlude 1}
+[Amaj7] [C#m7] [Amaj7] [B]
+{end_of_verse}
+
+{start_of_verse: Interlude 2}
+[Amaj7] [B] [Amaj7] [B7]
+{end_of_verse}
+
+{start_of_bridge: Bridge 1}
 [A]我看著[B/A]眾山嶺 [G#m7]吩咐它們[C#m7]挪開
 在[A]祢並沒[B]有難成的[E]事
-[A]祢教導[B/A]我禱告 [G#m7]要帶著信心[C#m7]宣告 (要帶著權柄宣告)
+[A]祢教導[B/A]我禱告 [G#m7]要帶著信心[C#m7]宣告
 相[A]信祢定[F#m7]會聽[B]到
 {end_of_bridge}
 
-{comment: 升key (Key of F)}
+{start_of_bridge: Bridge 2}
+[A]我看著[B/A]眾山嶺 [G#m7]吩咐它們[C#m7]挪開
+在[A]祢並沒[B]有難成的[E]事
+[A]祢教導[B/A]我禱告 [G#m7]要帶著權柄[C#m7]宣告
+相[A]信祢定[F#m7]會聽[B]到
+{end_of_bridge}
 
-{start_of_chorus: Chorus 2}
-向世[F]界宣告 祢是我[Am]盼望
-我心[Dm7]相信 靠著[Cm]祢(終會)得[F]勝
+{start_of_verse: Key Change}
+{comment: Raise the key by one semitone.}
+[C]
+{end_of_verse}
+
+{start_of_chorus: Raised Chorus}
+向世[F]界宣告 祢是我[Am7]盼望
+我心[Dm7]相信 靠著[Cm]祢(終會)得[F7]勝
 讓祢的[Bb]手替我[C]爭戰
-奉[Am]祢的名成[Dm]就美事
-一心[Bb]倚靠祢 遵行祢[C]旨意 (神蹟必可看見)
+奉[Am7]祢的名成[Dm]就美事
+一心[Gm7]倚靠祢 [C]遵行祢旨[Dm7]意
+一心[Gm7]倚靠祢 [C]神蹟必可[F]看見
 {end_of_chorus}
 
-{start_of_verse: Coda}
+{start_of_verse: Ending}
 讓祢的[Bb]手替我[C7]爭戰
 奉[Am7]祢的名成[Dm]就美事
 只[Gm7]想看見 我只[C]想看見 祢[Bb/C]旨意彰[F]顯
@@ -434,6 +479,7 @@ $cp$
   'What a Beautiful Name', null, 'D', 10, '💛 03 · Hope to Carry Home',
 $cp${title: What a Beautiful Name}
 {key: D}
+{arrangement: Verse 1, Chorus 1, Verse 2, Chorus 2, Bridge 1, Bridge 2, Chorus 3, Tag, Tag}
 
 {start_of_verse: Verse 1}
 [D]You were the Word at the beginning
@@ -442,8 +488,7 @@ One with [G]God the [Bm]Lord most [A]High
 Now re[G]vealed in [Bm]You our [A]Christ
 {end_of_verse}
 
-{start_of_chorus}
-{comment: Beautiful / Wonderful / Powerful - substitute for each chorus}
+{start_of_chorus: Chorus 1}
 What a beautiful Name it [D]is
 What a beautiful Name it [A]is
 The Name of [Bm]Jesus [A]Christ my [G]King
@@ -472,6 +517,18 @@ Now and for[Bm]ever God You [F#m]reign
 Yours is the [G]Kingdom, Yours is the [A]glory
 Yours is the [Bm]Name above all [A]names
 {end_of_bridge}
+
+{start_of_chorus: Chorus 2}
+{comment: Sing the Wonderful variation of Chorus 1.}
+{end_of_chorus}
+
+{start_of_chorus: Chorus 3}
+{comment: Sing the Powerful variation of Chorus 1.}
+{end_of_chorus}
+
+{start_of_verse: Tag}
+{comment: Repeat the closing line of Chorus 3.}
+{end_of_verse}
 $cp$
 ),
 (
@@ -480,6 +537,7 @@ $cp$
 $cp${title: Joy to the World}
 {subtitle: Isaac Watts / arr. Lowell Mason}
 {key: D}
+{arrangement: Verse 1, Verse 2, Verse 3, Verse 4}
 
 {start_of_verse: Verse 1}
 [D]Joy to the [G]world, the [A]Lord is [D]come!
@@ -492,7 +550,7 @@ And [A]heaven and nature sing,
 
 {start_of_verse: Verse 2}
 [D]Joy to the [G]earth, the [A]Saviour [D]reigns!
-Let men their [G]songs em[A]ploy;
+Let all their [G]songs em[A]ploy;
 [D]While fields and floods, rocks, hills, and plains
 Repeat the sounding joy,
 Re[A]peat the sounding joy,
@@ -500,6 +558,15 @@ Re[A]peat the sounding joy,
 {end_of_verse}
 
 {start_of_verse: Verse 3}
+[D]No more let [G]sins and [A]sorrows [D]grow,
+Nor thorns in[G]fest the [A]ground;
+[D]He comes to make His blessings flow
+Far as the curse is found,
+Far [A]as the curse is found,
+[D]Far [G]as, far [D]as the [A]curse is [D]found.
+{end_of_verse}
+
+{start_of_verse: Verse 4}
 [D]He rules the [G]world with [A]truth and [D]grace,
 And makes the [G]nations [A]prove
 [D]The glories of His righteousness,
@@ -509,9 +576,8 @@ And [A]wonders of His love,
 {end_of_verse}
 $cp$
 )
-on conflict (id) do update set
-  title = excluded.title, author = excluded.author, song_key = excluded.song_key,
-  sort_order = excluded.sort_order, session = excluded.session, chordpro = excluded.chordpro;
+on conflict (id) do update set chordpro = excluded.chordpro
+where songs.event_id = excluded.event_id;
 
 insert into public.event_state (event_id) values ('00000000-0000-0000-0000-000000000001')
 on conflict (event_id) do nothing;

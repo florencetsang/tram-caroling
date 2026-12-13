@@ -1,7 +1,7 @@
 /**
  * Minimal ChordPro parser / transposer covering the directives used for carols:
- * title, subtitle/artist, key, comment, start/end_of_verse|chorus|bridge and
- * inline [Chord] markers.
+ * title, subtitle/artist, key, comment, start/end_of_verse|chorus|bridge,
+ * inline [Chord] markers, and an optional arrangement of named sections.
  */
 
 export interface Segment {
@@ -63,6 +63,7 @@ export function parseChordPro(source: string): ParsedSong {
   const counters: Record<SectionKind, number> = { verse: 0, chorus: 0, bridge: 0, other: 0 };
   let current: Section | null = null;
   let inExplicit = false;
+  let arrangement: string | null = null;
 
   const open = (kind: SectionKind, label?: string | null): Section => {
     counters[kind] += 1;
@@ -89,6 +90,7 @@ export function parseChordPro(source: string): ParsedSong {
       if (name === 'title' || name === 't') song.title = value;
       else if (name === 'subtitle' || name === 'st' || name === 'artist') song.subtitle = value;
       else if (name === 'key') song.key = value;
+      else if (name === 'arrangement') arrangement = value ?? '';
       else if (name in START) {
         current = open(START[name], value);
         inExplicit = true;
@@ -108,6 +110,29 @@ export function parseChordPro(source: string): ParsedSong {
     }
     if (!current) current = open('other');
     current.lines.push(parseLyricLine(line));
+  }
+  if (arrangement !== null) {
+    const sections = new Map(song.sections.map((section) => [section.label, section]));
+    const ordered = arrangement.split(',').map((label) => sections.get(label.trim()));
+    if (sections.size !== song.sections.length || !ordered.every((section) => section !== undefined)) {
+      console.warn(`Invalid arrangement for ${song.title ?? 'untitled song'}; showing written section order.`);
+      return song;
+    }
+
+    const used = new Set(sections.keys());
+    const counts = new Map<string, number>();
+    song.sections = ordered.map((section) => {
+      let occurrence = (counts.get(section.label) ?? 0) + 1;
+      if (occurrence === 1) {
+        counts.set(section.label, occurrence);
+        return section;
+      }
+      let label = `${section.label} (${occurrence})`;
+      while (used.has(label)) label = `${section.label} (${++occurrence})`;
+      used.add(label);
+      counts.set(section.label, occurrence);
+      return { ...section, label };
+    });
   }
   return song;
 }

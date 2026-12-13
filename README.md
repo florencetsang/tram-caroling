@@ -22,7 +22,9 @@ patchy mobile reception.
 
 Lyrics/chords are rendered by a small built-in ChordPro parser (`src/lib/chordpro.ts`) supporting
 `{title}`, `{subtitle}`, `{key}`, `{comment}`, `{start_of_verse|chorus|bridge: Label}` / `{end_of_…}`
-and inline `[Chord]` markers.
+and inline `[Chord]` markers. Use `{arrangement: Verse 1, Chorus, Verse 2, Chorus}` to choose the
+performance order. Each name must match a unique section label; repeated entries get separate host
+cues such as `Chorus (2)`.
 
 ## Quick start (demo mode — no backend needed)
 
@@ -80,6 +82,12 @@ with the updated app. It sets all existing profiles to `visible = true` (includi
 enforces visibility for future profiles, and prevents participants from changing it. Older open
 clients may need to reload before saving profile edits.
 
+To update the song arrangements in an existing deployment, deploy the updated app and run only
+the `Song arrangements` statement in [`supabase/seed.sql`](supabase/seed.sql) in the SQL Editor.
+The statement replaces the ChordPro for the eight affected songs in the seeded event; back up any
+custom lyrics or chords for those songs first. Other song metadata, score URLs, and event data are
+left unchanged. Reload open clients and reselect the active song if its section labels changed.
+
 ### Data model
 
 | Table | Purpose | Access (RLS) |
@@ -111,7 +119,8 @@ For the MVP, edit districts, prayer items and songs in the Supabase **Table Edit
   and paste its public URL into `score_url`. Only upload editions cleared for public redistribution.
   PDF scores display inline, one page after another. Bundled scores are available for Hark!, Angels
   We Have Heard on High, The First Noel, and Silent Night, and open on the Score tab by default;
-  Lyrics remains available.
+  Lyrics remains available. The First Noel's score view calls out the selected verses and refrain;
+  Joy to the World links to the publisher's D-major score if no score URL has been set.
 - **Route geometry:** `src/data/route.ts` (approximate tram centre-line; refine if needed).
 
 ## Deploy to Vercel
