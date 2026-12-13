@@ -93,6 +93,9 @@ export interface AppUser {
   profile_id: string;
 }
 
+export type AssignableEventRole = 'participant' | 'song_leader';
+export type EventRole = 'admin' | AssignableEventRole;
+
 /** One participant as seen by hosts. */
 export interface RosterEntry {
   profile: Profile;
@@ -100,7 +103,7 @@ export interface RosterEntry {
   card: PrayerCard | null;
   group_no: number | null;
   form_key: string | null;
-  is_host?: boolean;
+  role: EventRole;
 }
 
 /** A participant to add, from a form response or entered by a host. */

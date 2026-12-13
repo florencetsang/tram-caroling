@@ -6,8 +6,18 @@ import { Avatar, MyPrayerPartners } from '@/components/ProfileBits';
 import { useStore } from '@/lib/store';
 
 export default function PeoplePage() {
-  const { profiles, user, mode } = useStore();
+  const { profiles, user, mode, isSongLeader } = useStore();
   const [query, setQuery] = useState('');
+
+  if (isSongLeader) {
+    return (
+      <div className="card space-y-3 text-center">
+        <h2 className="text-3xl">Participants</h2>
+        <p className="text-ink-600 dark:text-ink-400">Song leaders don’t have access to the participant list.</p>
+        <Link href="/me" className="btn-primary">Go to Me</Link>
+      </div>
+    );
+  }
 
   if (mode === 'supabase' && !user) {
     return (

@@ -13,6 +13,7 @@ carols and praying for each district they pass.
 | **People** | All participants are listed (signed-in users only), with profile pages (gender, ideal day off, MBTI, opt-in social links). Shows your prayer partner once the session has started. |
 | **Me** | Sign in with a personal **sign-in ID** (e.g. `ABCD-EFGH`, sent to each participant before the event) and profile editing: name, photo, church/group, gender, MBTI, bio, social accounts (ideal day off is shown read-only from the registration form), plus your private prayer-partner card (conversation starter + prayer request; read-only, set from the form import). Participants cannot hide themselves from the list. |
 | **Admin** | Host controls (visible to admins): set current song + section, override the district for everyone, broadcast an announcement; import form responses (.xlsx/.csv) or add participants manually, copy/download sign-in IDs; pair prayer partners and **start the prayer partner session**. |
+| **Song controls** (`/admin`) | Song leaders can set or clear the current song and section, and send or clear announcements. They keep Guide, Route, Sing, and Me, but cannot open the People list, see other people's profiles or prayer partner information, change the district, or manage participants. |
 
 Also: dark mode, large readable text, "Keep screen on" (Screen Wake Lock), installable PWA with a
 service worker for the app shell, and last-loaded songs/prayer items cached on the device for
@@ -76,11 +77,18 @@ and host changes sync live between tabs of the same browser (open `/admin` in on
    responses already imported are skipped (except *ideal day off*, which is re-synced from the file — participants
    can't edit it), and a response whose name matches a participant without form
    data (e.g. a host) fills in that profile.
+7. In **Admin → Participants & sign-in IDs**, change a person's role to **Song leader**. For a new person,
+   use **Add participant** first. Change the role back to **Participant** to remove song controls. The role applies
+   to all devices using that sign-in ID; open or reload the app to pick up the change. The sign-in ID and Me
+   profile stay the same.
 
 For existing deployments, apply `supabase/migrations/20261208000000_lock_profile_visibility.sql`
 with the updated app. It sets all existing profiles to `visible = true` (including previous opt-outs),
 enforces visibility for future profiles, and prevents participants from changing it. Older open
 clients may need to reload before saving profile edits.
+
+For Song leader support, apply `supabase/migrations/20261213010000_song_leader.sql` before deploying the
+updated app. No accounts change roles when the migration runs.
 
 To update the song arrangements in an existing deployment, deploy the updated app and run only
 the `Song arrangements` statement in [`supabase/seed.sql`](supabase/seed.sql) in the SQL Editor.
@@ -96,13 +104,13 @@ left unchanged. Reload open clients and reselect the active song if its section 
 | `districts` | Name, Chinese name, order, start point on the tram line, local story (`story_title`, `description`, `source_label`, `source_url`) | read: everyone · write: admins |
 | `prayer_items` | Prayer items per district | read: everyone · write: admins |
 | `songs` | Title, author, key, ChordPro text, score URL | read: everyone · write: admins |
-| `event_state` | Live state: current song/section, district override, announcement, `prayer_partners_on` (Realtime) | read: everyone · write: admins |
-| `profiles` | Participant: display name, avatar, bio, church, gender, day off, MBTI, `socials` JSON, `visible` (always true), `form_key` (import dedupe) | read: signed-in participants · write: own editable fields (not day off or visibility; hosts add/remove via RPC) |
+| `event_state` | Live state: current song/section, district override, announcement, `prayer_partners_on` (Realtime) | read: everyone · write: admins; Song leaders can update only song, section, and announcement via RPC |
+| `profiles` | Participant: display name, avatar, bio, church, gender, day off, MBTI, `socials` JSON, `visible` (always true), `form_key` (import dedupe) | read: signed-in participants and admins; Song leaders read only their own · write: own editable fields (not day off or visibility; hosts add/remove via RPC) |
 | `sign_in_codes` | One sign-in ID per participant | read: admins only |
 | `profile_logins` | Which auth user (device) is signed in as which participant | read: self · write: `claim_sign_in` RPC |
-| `event_roles` | `admin` / `participant` per participant per event | read: self/admins · write: admins |
+| `event_roles` | `admin` / `participant` / `song_leader` per account per event (no row means Participant) | read: self/admins · write: admins |
 | `prayer_cards` | Conversation starter + prayer request | read: owner, admins, and prayer partners while the session is on · write: admins |
-| `prayer_partners` | Group number per participant (same number = partners; pairs or a trio) | read: admins; own group while the session is on · write: admins |
+| `prayer_partners` | Group number per participant (same number = partners; pairs or a trio) | read: admins; own group while the session is on (not available to Song leaders) · write: admins |
 
 Storage buckets: `avatars` (users write to `<their-auth-user-id>/…`) and `scores` (admins only); both are public-read.
 
@@ -150,3 +158,7 @@ npm run build      # production build
 npm run start      # serve the production build
 npm run typecheck  # TypeScript only
 ```
+
+To check Song leader authorization, run `psql -v ON_ERROR_STOP=1 -f supabase/checks/song_leader.sql`
+as `postgres` against a disposable migrated Supabase database. The test creates temporary fixtures in a
+transaction and rolls them back.

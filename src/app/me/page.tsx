@@ -236,7 +236,7 @@ function PrayerCardView() {
   );
 }
 export default function MePage() {
-  const { user, isAdmin } = useStore();
+  const { user, isAdmin, isSongLeader } = useStore();
   return (
     <div className="space-y-4">
       <h2 className="text-3xl">Me</h2>
@@ -248,7 +248,7 @@ export default function MePage() {
       ) : (
         <SignIn />
       )}
-      {!isAdmin && (
+      {!isAdmin && !isSongLeader && (
         <p className="text-center text-sm">
           <Link href="/admin" className="text-ink-500 underline">
             Host controls

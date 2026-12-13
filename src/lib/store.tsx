@@ -16,7 +16,9 @@ import { EVENT_ID, getSupabase, isDemoMode } from '@/lib/supabase';
 import {
   EMPTY_EVENT_STATE,
   type AppUser,
+  type AssignableEventRole,
   type District,
+  type EventRole,
   type EventState,
   type ParticipantInput,
   type PrayerCard,
@@ -52,6 +54,7 @@ interface StoreValue {
   /** Why my prayer group was matched; null if the hosts haven't written one. */
   partnerReason: string | null;
   isAdmin: boolean;
+  isSongLeader: boolean;
   updateEventState(patch: EventStatePatch): Promise<void>;
   saveProfile(input: ProfileInput): Promise<void>;
   uploadAvatar(file: File): Promise<string>;
@@ -61,6 +64,7 @@ interface StoreValue {
   refresh(): Promise<void>;
   // Host tools
   loadRoster(): Promise<RosterEntry[]>;
+  setParticipantRole(profileId: string, role: AssignableEventRole): Promise<void>;
   importParticipants(rows: ParticipantInput[]): Promise<ImportResult>;
   removeParticipant(profileId: string): Promise<void>;
   addPrayerGroups(groups: string[][]): Promise<void>;
@@ -80,19 +84,20 @@ const KEYS = {
   cache: `tc.cache.${EVENT_ID}`,
 };
 
-function readJSON<T>(key: string): T | null {
+function readJSON<T>(key: string, scope: 'device' | 'tab' = 'device'): T | null {
   try {
-    const raw = localStorage.getItem(key);
+    const raw = (scope === 'tab' ? sessionStorage : localStorage).getItem(key);
     return raw ? (JSON.parse(raw) as T) : null;
   } catch {
     return null;
   }
 }
 
-function writeJSON(key: string, value: unknown) {
+function writeJSON(key: string, value: unknown, scope: 'device' | 'tab' = 'device') {
   try {
-    if (value === null || value === undefined) localStorage.removeItem(key);
-    else localStorage.setItem(key, JSON.stringify(value));
+    const storage = scope === 'tab' ? sessionStorage : localStorage;
+    if (value === null || value === undefined) storage.removeItem(key);
+    else storage.setItem(key, JSON.stringify(value));
   } catch {
     /* storage full or unavailable */
   }
@@ -150,6 +155,28 @@ interface CachedContent {
   eventState: EventState;
 }
 
+interface SignedInAccess {
+  user: AppUser;
+  role: EventRole;
+}
+
+interface PeopleDetails {
+  access: SignedInAccess;
+  me: Profile;
+  profiles: Profile[];
+  card: PrayerCard | null;
+}
+
+interface PrayerDetails {
+  access: SignedInAccess;
+  partners: PrayerPartner[];
+  reason: string | null;
+}
+
+function toRole(role: unknown): EventRole {
+  return role === 'admin' || role === 'song_leader' ? role : 'participant';
+}
+
 export function StoreProvider({ children }: { children: ReactNode }) {
   const demo = isDemoMode;
   const [eventName, setEventName] = useState(DEMO_EVENT_NAME);
@@ -158,16 +185,17 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [districts, setDistricts] = useState<District[]>(demo ? DEMO_DISTRICTS : []);
   const [songs, setSongs] = useState<Song[]>(demo ? DEMO_SONGS : []);
   const [eventState, setEventStateRaw] = useState<EventState>(EMPTY_EVENT_STATE);
-  const [isAdmin, setIsAdmin] = useState(false);
+  const [demoAdmin, setDemoAdminRaw] = useState(false);
 
   // Supabase-mode people data.
   const [authUid, setAuthUid] = useState<string | null>(null);
-  const [profileId, setProfileId] = useState<string | null>(null);
-  const [sbProfiles, setSbProfiles] = useState<Profile[]>([]);
-  const [sbMe, setSbMe] = useState<Profile | null>(null);
-  const [sbCard, setSbCard] = useState<PrayerCard | null>(null);
-  const [sbPartners, setSbPartners] = useState<PrayerPartner[]>([]);
-  const [sbReason, setSbReason] = useState<string | null>(null);
+  const [linkedUser, setLinkedUser] = useState<AppUser | null>(null);
+  const [sbAccess, setSbAccess] = useState<SignedInAccess | null>(null);
+  const [sbPeople, setSbPeople] = useState<PeopleDetails | null>(null);
+  const [sbPrayer, setSbPrayer] = useState<PrayerDetails | null>(null);
+  const [peopleError, setPeopleError] = useState<string | null>(null);
+  const [prayerError, setPrayerError] = useState<string | null>(null);
+  const [peopleRevision, setPeopleRevision] = useState(0);
   const [demoReasons, setDemoReasons] = useState<Record<number, string>>({});
 
   // Demo-mode people data (everything lives in localStorage).
@@ -183,9 +211,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const demoRosterRef = useRef(demoRoster);
   const setDemoRoster = useCallback((r: RosterEntry[], broadcast = true) => {
-    const roster = r.map((entry) =>
-      entry.profile.visible === true ? entry : { ...entry, profile: { ...entry.profile, visible: true } },
-    );
+    const roster = r.map((entry) => entry.profile.visible === true && entry.role
+      ? entry
+      : { ...entry, profile: { ...entry.profile, visible: true }, role: toRole(entry.role) });
     demoRosterRef.current = roster;
     setDemoRosterRaw(roster);
     if (broadcast || roster.some((entry, i) => entry !== r[i])) {
@@ -207,7 +235,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     setEventState({ ...EMPTY_EVENT_STATE, ...readJSON<EventState>(KEYS.demoState) });
     loadRosterFromStorage();
     setDemoUser(readJSON<AppUser>(KEYS.demoUser));
-    setIsAdmin(readJSON<boolean>(KEYS.demoAdmin) === true);
+    setDemoAdminRaw(readJSON<boolean>(KEYS.demoAdmin, 'tab') === true);
 
     // Sync "live" state between tabs/windows of this browser to mimic realtime.
     const channel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('tc-demo') : null;
@@ -331,161 +359,222 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const sb = getSupabase();
-    if (!sb) return;
-    if (!authUid) {
-      setProfileId(null);
-      return;
-    }
-    let cancelled = false;
+    if (!sb || !authUid) return;
+    const request = new AbortController();
     sb.from('profile_logins')
       .select('profile_id')
       .eq('user_id', authUid)
+      .abortSignal(request.signal)
       .maybeSingle()
-      .then(({ data }) => {
-        if (!cancelled) setProfileId((data?.profile_id as string | undefined) ?? null);
+      .then(({ data, error: err }) => {
+        if (request.signal.aborted) return;
+        if (err) {
+          setPeopleError(err.message);
+          return;
+        }
+        setLinkedUser((current) => current?.id === authUid
+          ? current
+          : data ? { id: authUid, profile_id: data.profile_id } : null);
       });
-    return () => {
-      cancelled = true;
-    };
+    return () => request.abort();
   }, [authUid]);
 
-  const loadPeople = useCallback(async (pid: string) => {
-    const sb = getSupabase();
-    if (!sb) return;
-    const [me, list, role, card] = await Promise.all([
-      sb.from('profiles').select('*').eq('id', pid).maybeSingle(),
-      sb.from('profiles').select('*').eq('event_id', EVENT_ID).eq('visible', true).order('display_name'),
-      sb.from('event_roles').select('role').eq('event_id', EVENT_ID).eq('profile_id', pid).maybeSingle(),
-      sb.from('prayer_cards').select('*').eq('profile_id', pid).maybeSingle(),
-    ]);
-    if (!me.error && !me.data) {
-      // This participant was removed by a host.
-      setProfileId(null);
-      return;
-    }
-    if (me.data) setSbMe(toProfile(me.data as Record<string, unknown>));
-    setSbProfiles(((list.data ?? []) as Record<string, unknown>[]).map(toProfile));
-    setIsAdmin(role.data?.role === 'admin');
-    setSbCard(toCard(card.data as Record<string, unknown> | null));
-  }, []);
+  const sbUser = linkedUser?.id === authUid ? linkedUser : null;
 
   useEffect(() => {
-    if (demo) return;
-    if (!profileId) {
-      setSbMe(null);
-      setSbProfiles([]);
-      setSbCard(null);
-      setIsAdmin(false);
+    const sb = getSupabase();
+    if (!sb || !sbUser) {
+      setSbAccess(null);
       return;
     }
-    loadPeople(profileId);
-  }, [demo, profileId, loadPeople]);
+    let request: AbortController | undefined;
+    const loadRole = () => {
+      request?.abort();
+      const { signal } = (request = new AbortController());
+      sb.from('event_roles').select('role')
+        .eq('event_id', EVENT_ID).eq('profile_id', sbUser.profile_id)
+        .abortSignal(signal).maybeSingle()
+        .then(({ data, error: err }) => {
+          if (signal.aborted) return;
+          if (err) {
+            setSbAccess(null);
+            setPeopleError(err.message);
+            return;
+          }
+          const role = toRole(data?.role);
+          setSbAccess((current) => current?.user === sbUser && current.role === role
+            ? current
+            : { user: sbUser, role });
+        });
+    };
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') loadRole();
+    };
+    loadRole();
+    document.addEventListener('visibilitychange', onVisible);
+    window.addEventListener('focus', onVisible);
+    window.addEventListener('online', loadRole);
+    return () => {
+      request?.abort();
+      document.removeEventListener('visibilitychange', onVisible);
+      window.removeEventListener('focus', onVisible);
+      window.removeEventListener('online', loadRole);
+    };
+  }, [sbUser, peopleRevision]);
+
+  const access = sbAccess?.user === sbUser ? sbAccess : null;
+  const people = sbPeople?.access === access ? sbPeople : null;
+  const prayer = sbPrayer?.access === access ? sbPrayer : null;
+
+  useEffect(() => {
+    const sb = getSupabase();
+    setSbPeople((current) => current?.access === access ? current : null);
+    if (!sb || !access) return;
+    const { profile_id: pid } = access.user;
+    const request = new AbortController();
+    const { signal } = request;
+    Promise.all([
+      sb.from('profiles').select('*').eq('id', pid).abortSignal(signal).maybeSingle(),
+      sb.from('prayer_cards').select('*').eq('profile_id', pid).abortSignal(signal).maybeSingle(),
+      access.role === 'song_leader' ? null : sb.from('profiles').select('*')
+        .eq('event_id', EVENT_ID).eq('visible', true).order('display_name').abortSignal(signal),
+    ]).then(([me, card, list]) => {
+      if (signal.aborted) return;
+      const err = me.error || card.error || list?.error;
+      if (err) {
+        setSbPeople(null);
+        setPeopleError(err.message);
+        return;
+      }
+      setPeopleError(null);
+      if (!me.data) {
+        // This participant was removed by a host.
+        setLinkedUser((current) => current === access.user ? null : current);
+        return;
+      }
+      setSbPeople({
+        access,
+        me: toProfile(me.data),
+        profiles: (list?.data ?? []).map(toProfile),
+        card: toCard(card.data),
+      });
+    });
+    return () => request.abort();
+  }, [access, peopleRevision]);
 
   const partnersOn = eventState.prayer_partners_on;
-  const loadPartners = useCallback(async (pid: string) => {
-    const sb = getSupabase();
-    if (!sb) return;
-    const { data: rows } = await sb.from('prayer_partners').select('profile_id, group_no').eq('event_id', EVENT_ID);
-    const mine = rows?.find((r) => r.profile_id === pid);
-    const ids = mine
-      ? rows!.filter((r) => r.group_no === mine.group_no && r.profile_id !== pid).map((r) => r.profile_id as string)
-      : [];
-    if (!ids.length) {
-      setSbPartners([]);
-      setSbReason(null);
-      return;
-    }
-    const { data: reasonRow } = await sb
-      .from('prayer_group_reasons')
-      .select('reason')
-      .eq('event_id', EVENT_ID)
-      .eq('group_no', mine!.group_no)
-      .maybeSingle();
-    setSbReason((reasonRow?.reason as string | undefined) ?? null);
-    const [ps, cs] = await Promise.all([
-      sb.from('profiles').select('*').in('id', ids),
-      sb.from('prayer_cards').select('*').in('profile_id', ids),
-    ]);
-    const cards = ((cs.data ?? []) as Record<string, unknown>[]).map((c) => toCard(c)!);
-    setSbPartners(
-      ((ps.data ?? []) as Record<string, unknown>[])
-        .map(toProfile)
-        .sort(byName)
-        .map((profile) => ({ profile, card: cards.find((c) => c.profile_id === profile.id) ?? null })),
-    );
-  }, []);
-
   useEffect(() => {
-    if (demo) return;
-    if (!profileId || !partnersOn) {
-      setSbPartners([]);
-      setSbReason(null);
+    const sb = getSupabase();
+    if (!sb || !access || !partnersOn || access.role === 'song_leader') {
+      setSbPrayer(null);
+      setPrayerError(null);
       return;
     }
-    loadPartners(profileId);
+    const { profile_id: pid } = access.user;
+    let request: AbortController | undefined;
+    const loadPartners = async () => {
+      request?.abort();
+      const { signal } = (request = new AbortController());
+      const { data: rows, error: groupsError } = await sb.from('prayer_partners')
+        .select('profile_id, group_no').eq('event_id', EVENT_ID).abortSignal(signal);
+      if (signal.aborted) return;
+      const mine = rows?.find((r) => r.profile_id === pid);
+      const ids = mine
+        ? (rows ?? []).filter((r) => r.group_no === mine.group_no && r.profile_id !== pid).map((r) => r.profile_id)
+        : [];
+      if (groupsError || !mine || !ids.length) {
+        setSbPrayer(null);
+        setPrayerError(groupsError?.message ?? null);
+        return;
+      }
+      const [reason, ps, cs] = await Promise.all([
+        sb.from('prayer_group_reasons').select('reason').eq('event_id', EVENT_ID)
+          .eq('group_no', mine.group_no).abortSignal(signal).maybeSingle(),
+        sb.from('profiles').select('*').in('id', ids).abortSignal(signal),
+        sb.from('prayer_cards').select('*').in('profile_id', ids).abortSignal(signal),
+      ]);
+      if (signal.aborted) return;
+      const err = reason.error || ps.error || cs.error;
+      setPrayerError(err?.message ?? null);
+      if (err) {
+        setSbPrayer(null);
+        return;
+      }
+      const cards = (cs.data ?? []).map((c) => toCard(c));
+      setSbPrayer({
+        access,
+        partners: (ps.data ?? []).map(toProfile).sort(byName)
+          .map((profile) => ({ profile, card: cards.find((c) => c?.profile_id === profile.id) ?? null })),
+        reason: reason.data?.reason ?? null,
+      });
+    };
+    loadPartners();
     const onVisible = () => {
-      if (document.visibilityState === 'visible') loadPartners(profileId);
+      if (document.visibilityState === 'visible') loadPartners();
     };
     document.addEventListener('visibilitychange', onVisible);
-    return () => document.removeEventListener('visibilitychange', onVisible);
-  }, [demo, profileId, partnersOn, loadPartners]);
+    return () => {
+      request?.abort();
+      document.removeEventListener('visibilitychange', onVisible);
+    };
+  }, [access, partnersOn, peopleRevision]);
 
   // ---------- Derived people data ----------
-  const user: AppUser | null = useMemo(() => {
-    if (demo) return demoUser && demoRoster.some((r) => r.profile.id === demoUser.profile_id) ? demoUser : null;
-    return authUid && profileId ? { id: authUid, profile_id: profileId } : null;
-  }, [demo, demoUser, demoRoster, authUid, profileId]);
-
-  const myEntry = demo && user ? demoRoster.find((r) => r.profile.id === user.profile_id) ?? null : null;
-  const myProfile = demo ? myEntry?.profile ?? null : user ? sbMe : null;
-  const myCard = demo ? myEntry?.card ?? null : user ? sbCard : null;
+  const myEntry = demo && demoUser ? demoRoster.find((r) => r.profile.id === demoUser.profile_id) ?? null : null;
+  const user = demo ? myEntry ? demoUser : null : sbUser;
+  const isSongLeader = demo ? myEntry?.role === 'song_leader' && !demoAdmin : access?.role === 'song_leader';
+  const isAdmin = demo ? demoAdmin : access?.role === 'admin';
+  const myProfile = (demo ? myEntry?.profile : people?.me) ?? null;
+  const myCard = (demo ? myEntry?.card : people?.card) ?? null;
 
   const partners: PrayerPartner[] = useMemo(() => {
-    if (!demo) return sbPartners;
-    if (!partnersOn || !myEntry || myEntry.group_no === null) return [];
+    if (isSongLeader || !partnersOn) return [];
+    if (!demo) return prayer?.partners ?? [];
+    if (!myEntry || myEntry.group_no === null) return [];
     return demoRoster
-      .filter((r) => r.group_no === myEntry.group_no && r.profile.id !== myEntry.profile.id)
+      .filter((r) => r.group_no === myEntry.group_no && r.profile.id !== myEntry.profile.id
+        && (isAdmin || r.role !== 'song_leader'))
       .map((r) => ({ profile: r.profile, card: r.card }))
       .sort((a, b) => byName(a.profile, b.profile));
-  }, [demo, sbPartners, partnersOn, myEntry, demoRoster]);
+  }, [demo, isAdmin, isSongLeader, prayer, partnersOn, myEntry, demoRoster]);
 
-  const partnerReason: string | null = demo
-    ? partnersOn && myEntry?.group_no != null
-      ? demoReasons[myEntry.group_no] ?? null
-      : null
-    : sbReason;
+  const partnerReason = partners.length > 0
+    ? demo && myEntry?.group_no != null ? demoReasons[myEntry.group_no] ?? null : prayer?.reason ?? null
+    : null;
 
   const profiles = useMemo(() => {
+    if (isSongLeader) return [];
     if (demo) return demoRoster.map((r) => r.profile).filter((p) => p.visible).sort(byName);
-    const list = sbProfiles.filter((p) => p.id !== sbMe?.id);
-    if (sbMe?.visible && user) list.push(sbMe);
-    return list.sort(byName);
-  }, [demo, demoRoster, sbProfiles, sbMe, user]);
+    return people?.profiles ?? [];
+  }, [demo, demoRoster, isSongLeader, people]);
 
   // ---------- Actions ----------
   const updateEventState = useCallback(
     async (patch: EventStatePatch) => {
-      const next: EventState = { ...eventStateRef.current, ...patch, updated_at: new Date().toISOString() };
-      setEventState(next);
+      if (!isAdmin && !isSongLeader) throw new Error('Only admins and song leaders can update the live event.');
       if (demo) {
+        if (!isAdmin && Object.keys(patch).some((key) =>
+          key !== 'current_song_id' && key !== 'current_section' && key !== 'announcement'
+        )) {
+          throw new Error('Song leaders can only change the song, section, and announcement.');
+        }
+        const next: EventState = { ...eventStateRef.current, ...patch, updated_at: new Date().toISOString() };
+        setEventState(next);
         writeJSON(KEYS.demoState, next);
         channelRef.current?.postMessage({ type: 'state', state: next });
         return;
       }
       const sb = getSupabase()!;
-      const { error: err } = await sb.from('event_state').upsert({
-        event_id: EVENT_ID,
-        current_song_id: next.current_song_id,
-        current_section: next.current_section,
-        district_override_id: next.district_override_id,
-        announcement: next.announcement,
-        prayer_partners_on: next.prayer_partners_on,
-        updated_at: next.updated_at,
-        updated_by: authUid,
-      });
+      const previous = eventStateRef.current;
+      const { data, error: err } = await sb.rpc('update_live_state', { p_event: EVENT_ID, p_patch: patch })
+        .single<Record<string, unknown>>();
       if (err) throw new Error(err.message);
+      const next = toEventState(data);
+      if (eventStateRef.current === previous || Date.parse(next.updated_at) >= Date.parse(eventStateRef.current.updated_at)) {
+        setEventState(next);
+      }
     },
-    [demo, setEventState, authUid],
+    [demo, isAdmin, isSongLeader, setEventState],
   );
 
   const updateDemoEntry = useCallback(
@@ -509,9 +598,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         .update({ display_name, avatar_url, bio, church, socials, gender, mbti, updated_at: new Date().toISOString() })
         .eq('id', user.profile_id);
       if (err) throw new Error(err.message);
-      await loadPeople(user.profile_id);
+      setPeopleRevision((revision) => revision + 1);
     },
-    [demo, user, loadPeople, updateDemoEntry],
+    [demo, user, updateDemoEntry],
   );
 
   const uploadAvatar = useCallback(
@@ -550,10 +639,12 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         if (anonErr) throw new Error(anonErr.message);
         uid = anon.user?.id ?? null;
       }
+      if (!uid) throw new Error('Could not start a sign-in session.');
       const { data: pid, error: err } = await sb.rpc('claim_sign_in', { p_code: normalized });
       if (err) throw new Error(err.message);
+      setPeopleError(null);
       setAuthUid(uid);
-      setProfileId(pid as string);
+      setLinkedUser({ id: uid, profile_id: pid as string });
     },
     [demo],
   );
@@ -564,14 +655,20 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       setDemoUser(null);
       return;
     }
-    await getSupabase()?.auth.signOut();
+    const { error: err } = await getSupabase()!.auth.signOut();
+    if (err) {
+      setPeopleError(err.message);
+      return;
+    }
+    setLinkedUser(null);
+    setPeopleError(null);
   }, [demo]);
 
   const setDemoAdmin = useCallback(
     (on: boolean) => {
       if (!demo) return;
-      writeJSON(KEYS.demoAdmin, on);
-      setIsAdmin(on);
+      writeJSON(KEYS.demoAdmin, on, 'tab');
+      setDemoAdminRaw(on);
     },
     [demo],
   );
@@ -579,11 +676,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const refresh = useCallback(async () => {
     if (demo) return;
     await loadContent();
-    if (profileId) {
-      await loadPeople(profileId);
-      if (eventStateRef.current.prayer_partners_on) await loadPartners(profileId);
-    }
-  }, [demo, loadContent, loadPeople, loadPartners, profileId]);
+    setPeopleRevision((revision) => revision + 1);
+  }, [demo, loadContent]);
 
   // ---------- Host tools ----------
   const loadRoster = useCallback(async (): Promise<RosterEntry[]> => {
@@ -594,7 +688,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       sb.from('sign_in_codes').select('profile_id, code'),
       sb.from('prayer_cards').select('*'),
       sb.from('prayer_partners').select('profile_id, group_no').eq('event_id', EVENT_ID),
-      sb.from('event_roles').select('profile_id').eq('event_id', EVENT_ID).eq('role', 'admin'),
+      sb.from('event_roles').select('profile_id, role').eq('event_id', EVENT_ID),
     ]);
     const firstError = ps.error || codes.error || cards.error || groups.error || roles.error;
     if (firstError) throw new Error(firstError.message);
@@ -606,10 +700,30 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         code: (codes.data?.find((c) => c.profile_id === id)?.code as string | undefined) ?? null,
         card: toCard((cards.data as Record<string, unknown>[] | null)?.find((c) => c.profile_id === id)),
         group_no: (groups.data?.find((g) => g.profile_id === id)?.group_no as number | undefined) ?? null,
-        is_host: roles.data?.some((r) => r.profile_id === id) ?? false,
+        role: toRole(roles.data?.find((r) => r.profile_id === id)?.role),
       };
     });
   }, [demo]);
+
+  const setParticipantRole = useCallback(
+    async (profileId: string, role: AssignableEventRole) => {
+      if (!isAdmin) throw new Error('Only admins can change participant roles.');
+      if (demo) {
+        const entry = demoRosterRef.current.find((r) => r.profile.id === profileId);
+        if (!entry || entry.role === 'admin') throw new Error('Only non-Admin accounts in this event can change roles.');
+        updateDemoEntry(profileId, (r) => ({ ...r, role }));
+        return;
+      }
+      const sb = getSupabase()!;
+      const { error: err } = await sb.rpc('set_participant_role', {
+        p_event: EVENT_ID,
+        p_profile: profileId,
+        p_role: role,
+      });
+      if (err) throw new Error(err.message);
+    },
+    [demo, isAdmin, updateDemoEntry],
+  );
 
   const importParticipants = useCallback(
     async (rows: ParticipantInput[]): Promise<ImportResult> => {
@@ -663,6 +777,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
             code: demoCode(),
             card: { profile_id: id, conversation_starter: row.conversation_starter, prayer_request: row.prayer_request },
             group_no: null,
+            role: 'participant',
           });
           result.added++;
         }
@@ -672,10 +787,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       const sb = getSupabase()!;
       const { data, error: err } = await sb.rpc('admin_import_participants', { p_event: EVENT_ID, p_rows: rows });
       if (err) throw new Error(err.message);
-      if (profileId) await loadPeople(profileId);
+      setPeopleRevision((revision) => revision + 1);
       return data as ImportResult;
     },
-    [demo, setDemoRoster, profileId, loadPeople],
+    [demo, setDemoRoster],
   );
 
   const removeParticipant = useCallback(
@@ -687,9 +802,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       const sb = getSupabase()!;
       const { error: err } = await sb.from('profiles').delete().eq('id', id);
       if (err) throw new Error(err.message);
-      if (profileId) await loadPeople(profileId);
+      setPeopleRevision((revision) => revision + 1);
     },
-    [demo, setDemoRoster, profileId, loadPeople],
+    [demo, setDemoRoster],
   );
 
   const addPrayerGroups = useCallback(
@@ -775,7 +890,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     mode: demo ? 'demo' : 'supabase',
     eventName,
     loading,
-    error,
+    error: peopleError ?? prayerError ?? error,
     districts,
     songs,
     eventState,
@@ -786,6 +901,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     partners,
     partnerReason,
     isAdmin,
+    isSongLeader,
     updateEventState,
     saveProfile,
     uploadAvatar,
@@ -794,6 +910,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     setDemoAdmin,
     refresh,
     loadRoster,
+    setParticipantRole,
     importParticipants,
     removeParticipant,
     addPrayerGroups,
