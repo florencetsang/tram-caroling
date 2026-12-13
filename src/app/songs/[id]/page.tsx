@@ -37,6 +37,8 @@ const bundledScores: Record<string, string> = {
   '00000000-0000-0000-0003-000000000006': '/scores/the-first-noel.pdf',
   '00000000-0000-0000-0003-000000000007': '/scores/silent-night.pdf',
 };
+const firstNoelId = '00000000-0000-0000-0003-000000000006';
+const joyToTheWorldId = '00000000-0000-0000-0003-000000000011';
 
 export default function SongPage() {
   const { id } = useParams<{ id: string }>();
@@ -95,6 +97,16 @@ export default function SongPage() {
             ))}
           </div>
         )}
+        {!scoreUrl && id === joyToTheWorldId && (
+          <a
+            href="https://michaelkravchuk.com/free-choir-sheet-music-joy-to-the-world/"
+            target="_blank"
+            rel="noreferrer"
+            className="btn-secondary px-3 py-1 text-sm"
+          >
+            Score (D major)
+          </a>
+        )}
         {!showingScore && (
           <>
             <button className="btn-secondary px-3 py-1 text-sm" onClick={() => setShowChords(!showChords)}>
@@ -124,6 +136,12 @@ export default function SongPage() {
           </>
         )}
       </div>
+
+      {showingScore && id === firstNoelId && (
+        <p className="card text-sm">
+          Sing verses 1, 2, 3, and 5, with the refrain after each verse. Skip verse 4.
+        </p>
+      )}
 
       {showingScore ? (
         scoreIsImage ? (
