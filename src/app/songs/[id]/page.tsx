@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { ChordSheet } from '@/components/ChordSheet';
+import PdfReader from '@/components/PdfReader';
 import { transposeKey } from '@/lib/chordpro';
 import { useStore } from '@/lib/store';
 
@@ -30,6 +31,13 @@ function usePersisted<T>(key: string, initial: T): [T, (v: T) => void] {
 
 const isImage = (url: string) => /\.(png|jpe?g|gif|webp|svg)(\?|$)/i.test(url);
 
+const bundledScores: Record<string, string> = {
+  '00000000-0000-0000-0003-000000000001': '/scores/hark-the-herald-angels-sing.pdf',
+  '00000000-0000-0000-0003-000000000003': '/scores/angels-we-have-heard-on-high.pdf',
+  '00000000-0000-0000-0003-000000000006': '/scores/the-first-noel.pdf',
+  '00000000-0000-0000-0003-000000000007': '/scores/silent-night.pdf',
+};
+
 export default function SongPage() {
   const { id } = useParams<{ id: string }>();
   const { songs, eventState, loading } = useStore();
@@ -38,7 +46,7 @@ export default function SongPage() {
   const [showChords, setShowChords] = usePersisted('tc.showChords', true);
   const [fontSize, setFontSize] = usePersisted('tc.fontSize', 20);
   const [transpose, setTranspose] = useState(0);
-  const [tab, setTab] = useState<'lyrics' | 'score'>('lyrics');
+  const [selectedTab, setSelectedTab] = useState<{ id: string; tab: 'lyrics' | 'score' }>();
 
   if (!song) {
     return (
@@ -52,6 +60,11 @@ export default function SongPage() {
   }
 
   const isLive = eventState.current_song_id === song.id;
+  const scoreUrl = song.score_url || bundledScores[id] || null;
+  const scoreIsImage = scoreUrl !== null && isImage(scoreUrl);
+  const defaultTab = scoreUrl && !scoreIsImage && id in bundledScores ? 'score' : 'lyrics';
+  const tab = selectedTab?.id === id ? selectedTab.tab : defaultTab;
+  const showingScore = scoreUrl && tab === 'score';
 
   return (
     <div className="space-y-4">
@@ -69,12 +82,12 @@ export default function SongPage() {
       </div>
 
       <div className="flex flex-wrap items-center gap-2 rounded-lg border border-ink-200 bg-ink-50 p-2 text-sm dark:border-ink-800 dark:bg-ink-900">
-        {song.score_url && (
+        {scoreUrl && (
           <div className="inline-flex overflow-hidden rounded-lg border border-ink-300 dark:border-ink-700">
             {(['lyrics', 'score'] as const).map((t) => (
               <button
                 key={t}
-                onClick={() => setTab(t)}
+                onClick={() => setSelectedTab({ id, tab: t })}
                 className={`px-3 py-1 font-semibold ${tab === t ? 'bg-tram-700 text-ink-100 dark:bg-gold-500 dark:text-ink-950' : ''}`}
               >
                 {t === 'lyrics' ? 'Lyrics' : 'Score'}
@@ -82,46 +95,45 @@ export default function SongPage() {
             ))}
           </div>
         )}
-        <button className="btn-secondary px-3 py-1 text-sm" onClick={() => setShowChords(!showChords)}>
-          {showChords ? 'Hide chords' : 'Show chords'}
-        </button>
-        {showChords && (
-          <span className="inline-flex items-center gap-1">
-            <button className="btn-secondary px-2.5 py-1 text-sm" onClick={() => setTranspose(transpose - 1)} aria-label="Transpose down">
-              −
+        {!showingScore && (
+          <>
+            <button className="btn-secondary px-3 py-1 text-sm" onClick={() => setShowChords(!showChords)}>
+              {showChords ? 'Hide chords' : 'Show chords'}
             </button>
-            <span className="min-w-[4.5rem] text-center font-semibold">
-              {song.song_key ? `Key ${transposeKey(song.song_key, transpose)}` : `${transpose > 0 ? '+' : ''}${transpose}`}
+            {showChords && (
+              <span className="inline-flex items-center gap-1">
+                <button className="btn-secondary px-2.5 py-1 text-sm" onClick={() => setTranspose(transpose - 1)} aria-label="Transpose down">
+                  −
+                </button>
+                <span className="min-w-[4.5rem] text-center font-semibold">
+                  {song.song_key ? `Key ${transposeKey(song.song_key, transpose)}` : `${transpose > 0 ? '+' : ''}${transpose}`}
+                </span>
+                <button className="btn-secondary px-2.5 py-1 text-sm" onClick={() => setTranspose(transpose + 1)} aria-label="Transpose up">
+                  +
+                </button>
+              </span>
+            )}
+            <span className="ml-auto inline-flex items-center gap-1">
+              <button className="btn-secondary px-2.5 py-1 text-sm" onClick={() => setFontSize(Math.max(14, fontSize - 2))} aria-label="Smaller text">
+                A−
+              </button>
+              <button className="btn-secondary px-2.5 py-1 text-sm" onClick={() => setFontSize(Math.min(40, fontSize + 2))} aria-label="Larger text">
+                A+
+              </button>
             </span>
-            <button className="btn-secondary px-2.5 py-1 text-sm" onClick={() => setTranspose(transpose + 1)} aria-label="Transpose up">
-              +
-            </button>
-          </span>
+          </>
         )}
-        <span className="ml-auto inline-flex items-center gap-1">
-          <button className="btn-secondary px-2.5 py-1 text-sm" onClick={() => setFontSize(Math.max(14, fontSize - 2))} aria-label="Smaller text">
-            A−
-          </button>
-          <button className="btn-secondary px-2.5 py-1 text-sm" onClick={() => setFontSize(Math.min(40, fontSize + 2))} aria-label="Larger text">
-            A+
-          </button>
-        </span>
       </div>
 
-      {tab === 'score' && song.score_url ? (
-        <div className="card">
-          {isImage(song.score_url) ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={song.score_url} alt={`Score for ${song.title}`} className="w-full rounded-lg bg-white" />
-          ) : (
-            <div className="space-y-3">
-              <iframe src={song.score_url} title={`Score for ${song.title}`} className="h-[70vh] w-full rounded-lg bg-white" />
-              <a href={song.score_url} target="_blank" rel="noopener noreferrer" className="btn-secondary">
-                Open score in new tab
-              </a>
-            </div>
-          )}
-        </div>
+      {showingScore ? (
+        scoreIsImage ? (
+          <div className="card">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={scoreUrl} alt={`Score for ${song.title}`} className="w-full rounded-lg bg-white" />
+          </div>
+        ) : (
+          <PdfReader key={scoreUrl} src={scoreUrl} label="score" />
+        )
       ) : (
         <ChordSheet
           chordpro={song.chordpro}
