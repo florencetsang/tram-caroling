@@ -244,8 +244,9 @@ function csvCell(v: string) {
 }
 
 function RosterSection({ roster, run }: { roster: RosterEntry[] | null; run: Run }) {
-  const { removeParticipant } = useStore();
+  const { removeParticipant, setParticipantRole } = useStore();
   const [copied, setCopied] = useState<string | null>(null);
+  const [changingRole, setChangingRole] = useState(false);
 
   const copy = async (text: string, key: string) => {
     try {
@@ -276,6 +277,7 @@ function RosterSection({ roster, run }: { roster: RosterEntry[] | null; run: Run
         <span className="text-sm text-ink-500">{roster?.length ?? '…'}</span>
       </div>
       <p className="text-sm text-ink-500">Send each person their own sign-in ID. They enter it on the Me tab.</p>
+      <p className="text-sm text-ink-500">Song leaders can update the current song and announcements, but can’t view participant or prayer partner details.</p>
       {roster && roster.length > 0 && (
         <div className="flex gap-2">
           <button className="btn-secondary flex-1" onClick={() => copy(lines.join('\n'), 'all')}>
@@ -289,10 +291,30 @@ function RosterSection({ roster, run }: { roster: RosterEntry[] | null; run: Run
       <ul className="divide-y divide-ink-200 dark:divide-ink-800">
         {roster?.map((r) => (
           <li key={r.profile.id} className="flex items-center gap-2 py-2">
-            <span className="min-w-0 flex-1 truncate">
-              {r.profile.display_name}
-              {r.is_host && <span className="ml-2 text-xs font-semibold text-gold-600 dark:text-gold-400">HOST</span>}
-            </span>
+            <div className="min-w-0 flex-1">
+              <p className="truncate">
+                {r.profile.display_name}
+                {r.role === 'admin' && <span className="ml-2 text-xs font-semibold text-gold-600 dark:text-gold-400">HOST</span>}
+              </p>
+              {r.role !== 'admin' && (
+                <select
+                  aria-label={`Role for ${r.profile.display_name}`}
+                  className="input mt-1 w-auto max-w-full px-2 py-1 text-sm"
+                  value={r.role}
+                  disabled={changingRole}
+                  onChange={async (e) => {
+                    const role = e.target.value;
+                    if (role !== 'participant' && role !== 'song_leader') return;
+                    setChangingRole(true);
+                    await run(() => setParticipantRole(r.profile.id, role));
+                    setChangingRole(false);
+                  }}
+                >
+                  <option value="participant">Participant</option>
+                  <option value="song_leader">Song leader</option>
+                </select>
+              )}
+            </div>
             {r.code && (
               <button
                 className="rounded-lg border border-ink-300 px-2 py-1 font-mono text-sm dark:border-ink-700"

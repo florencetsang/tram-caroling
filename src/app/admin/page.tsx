@@ -6,13 +6,13 @@ import { sectionLabels } from '@/lib/chordpro';
 import { useStore, type EventStatePatch } from '@/lib/store';
 
 export default function AdminPage() {
-  const { isAdmin, mode, user, songs, districts, eventState, updateEventState, setDemoAdmin } = useStore();
+  const { isAdmin, isSongLeader, mode, user, songs, districts, eventState, updateEventState, setDemoAdmin } = useStore();
   const [announcement, setAnnouncement] = useState('');
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => setAnnouncement(eventState.announcement ?? ''), [eventState.announcement]);
 
-  if (!isAdmin) {
+  if (!isAdmin && !isSongLeader) {
     return (
       <div className="card space-y-3">
         <h2 className="text-3xl">Host controls</h2>
@@ -28,7 +28,7 @@ export default function AdminPage() {
         ) : (
           <p className="text-ink-600 dark:text-ink-400">
             {user
-              ? 'You are not a host for this event. Ask an organiser to make you a host.'
+              ? 'Only admins and song leaders have access to these controls.'
               : 'Sign in on the Me tab first.'}
           </p>
         )}
@@ -55,8 +55,8 @@ export default function AdminPage() {
   return (
     <div className="space-y-5">
       <div className="flex items-center justify-between">
-        <h2 className="text-3xl">Host controls</h2>
-        {mode === 'demo' && (
+        <h2 className="text-3xl">{isAdmin ? 'Host controls' : 'Song controls'}</h2>
+        {mode === 'demo' && isAdmin && (
           <button className="text-sm text-ink-500 underline" onClick={() => setDemoAdmin(false)}>
             Exit host mode
           </button>
@@ -102,30 +102,32 @@ export default function AdminPage() {
         </button>
       </section>
 
-      <section className="card space-y-3">
-        <div>
-          <h3 className="text-xl">📍 District</h3>
-          <p className="text-sm text-ink-500">
-            “Automatic” lets each phone use its own location. Pick a district to show it on everyone’s screen.
-          </p>
-        </div>
-        <div className="grid grid-cols-2 gap-2">
-          <button className={pill(!eventState.district_override_id)} onClick={() => apply({ district_override_id: null })}>
-            Automatic (GPS)
-          </button>
-          {[...districts]
-            .sort((a, b) => a.sort_order - b.sort_order)
-            .map((d) => (
-              <button
-                key={d.id}
-                className={pill(d.id === eventState.district_override_id)}
-                onClick={() => apply({ district_override_id: d.id })}
-              >
-                {d.name}
-              </button>
-            ))}
-        </div>
-      </section>
+      {isAdmin && (
+        <section className="card space-y-3">
+          <div>
+            <h3 className="text-xl">📍 District</h3>
+            <p className="text-sm text-ink-500">
+              “Automatic” lets each phone use its own location. Pick a district to show it on everyone’s screen.
+            </p>
+          </div>
+          <div className="grid grid-cols-2 gap-2">
+            <button className={pill(!eventState.district_override_id)} onClick={() => apply({ district_override_id: null })}>
+              Automatic (GPS)
+            </button>
+            {[...districts]
+              .sort((a, b) => a.sort_order - b.sort_order)
+              .map((d) => (
+                <button
+                  key={d.id}
+                  className={pill(d.id === eventState.district_override_id)}
+                  onClick={() => apply({ district_override_id: d.id })}
+                >
+                  {d.name}
+                </button>
+              ))}
+          </div>
+        </section>
+      )}
 
       <section className="card space-y-3">
         <h3 className="text-xl">📣 Announcement</h3>
@@ -150,7 +152,7 @@ export default function AdminPage() {
         </div>
       </section>
 
-      <AdminParticipants />
+      {isAdmin && <AdminParticipants />}
 
       <p className="text-center text-xs text-ink-500">
         Last update {new Date(eventState.updated_at).getTime() > 0 ? new Date(eventState.updated_at).toLocaleTimeString() : '—'}
