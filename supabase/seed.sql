@@ -207,7 +207,7 @@ $cp${title: 愛是不保留}
 
 {start_of_verse: Verse 1}
 常[F]聽說世界[Am]愛沒長久
-[Bb]哪裡有愛[Csus4]無盡[C]頭
+[Bb]哪裡會有愛[Csus4]無盡[C]頭
 塵[Bb]俗的愛[C]只在乎[A7]曾擁[Dm]有
 [Bb]一刻燦爛[C]便要走
 {end_of_verse}
