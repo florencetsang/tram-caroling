@@ -7,7 +7,7 @@ import { useStore } from '@/lib/store';
 
 export default function PersonPage() {
   const { id } = useParams<{ id: string }>();
-  const { profiles, myProfile, user, partners } = useStore();
+  const { profiles, myProfile, user, partners, isSongLeader } = useStore();
   const partner = partners.find((p) => p.profile.id === id);
   const profile =
     profiles.find((p) => p.id === id) ?? (myProfile?.id === id ? myProfile : undefined) ?? partner?.profile;
@@ -15,8 +15,8 @@ export default function PersonPage() {
 
   return (
     <div className="space-y-4">
-      <Link href="/people" className="text-sm text-gold-600 dark:text-gold-400">
-        ← All participants
+      <Link href={isSongLeader ? '/me' : '/people'} className="text-sm text-gold-600 dark:text-gold-400">
+        {isSongLeader ? '← Me' : '← All participants'}
       </Link>
       {!profile ? (
         <p className="text-ink-500">{user ? 'This profile is not available.' : 'Sign in to view profiles.'}</p>

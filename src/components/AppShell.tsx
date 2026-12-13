@@ -49,7 +49,7 @@ function WakeLockToggle() {
 
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const { eventName, isAdmin, mode, error } = useStore();
+  const { eventName, isAdmin, isSongLeader, mode, error } = useStore();
 
   useEffect(() => {
     if (process.env.NODE_ENV === 'production' && 'serviceWorker' in navigator) {
@@ -57,7 +57,10 @@ export function AppShell({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const tabs = isAdmin ? [...TABS, { href: '/admin', label: 'Admin', icon: '🎛️' }] : TABS;
+  const baseTabs = isSongLeader ? TABS.filter((tab) => tab.href !== '/people') : TABS;
+  const tabs = isAdmin || isSongLeader
+    ? [...baseTabs, { href: '/admin', label: isAdmin ? 'Admin' : 'Song controls', icon: '🎛️' }]
+    : baseTabs;
 
   return (
     <div className="mx-auto flex min-h-screen max-w-2xl flex-col">

@@ -719,6 +719,7 @@ const person = (
   profile: { id, avatar_url: null, visible: true, ...profile },
   code,
   group_no,
+  role: 'participant',
   card: { profile_id: id, ...card },
 });
 
