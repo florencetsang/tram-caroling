@@ -37,6 +37,7 @@ const bundledScores: Record<string, string> = {
   '00000000-0000-0000-0003-000000000005': '/scores/praise.pdf',
   '00000000-0000-0000-0003-000000000006': '/scores/the-first-noel.pdf',
   '00000000-0000-0000-0003-000000000007': '/scores/silent-night.pdf',
+  '00000000-0000-0000-0003-000000000008': '/scores/holy-forever.pdf',
 };
 const firstNoelId = '00000000-0000-0000-0003-000000000006';
 const praiseId = '00000000-0000-0000-0003-000000000005';
