@@ -118,7 +118,7 @@ For the MVP, edit districts, prayer items and songs in the Supabase **Table Edit
 - **Songs:** paste ChordPro into `chordpro`. For a score, upload a PDF/image to the `scores` bucket
   and paste its public URL into `score_url`. Only upload editions cleared for public redistribution.
   PDF scores display inline, one page after another. Bundled scores are available for Hark!, Angels
-  We Have Heard on High, Praise, The First Noel, and Silent Night, and open on the Score tab by default;
+  We Have Heard on High, Praise, The First Noel, Silent Night, and What a Beautiful Name, and open on the Score tab by default;
   Lyrics remains available. The First Noel's score view calls out the selected verses and refrain;
   the Praise score is in D major while its lyrics/chords default to A major.
   Joy to the World links to the publisher's D-major score if no score URL has been set.
