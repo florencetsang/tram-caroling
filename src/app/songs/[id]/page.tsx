@@ -34,9 +34,15 @@ const isImage = (url: string) => /\.(png|jpe?g|gif|webp|svg)(\?|$)/i.test(url);
 const bundledScores: Record<string, string> = {
   '00000000-0000-0000-0003-000000000001': '/scores/hark-the-herald-angels-sing.pdf',
   '00000000-0000-0000-0003-000000000003': '/scores/angels-we-have-heard-on-high.pdf',
+  '00000000-0000-0000-0003-000000000005': '/scores/praise.pdf',
   '00000000-0000-0000-0003-000000000006': '/scores/the-first-noel.pdf',
   '00000000-0000-0000-0003-000000000007': '/scores/silent-night.pdf',
+  '00000000-0000-0000-0003-000000000010': '/scores/what-a-beautiful-name.pdf',
+  '00000000-0000-0000-0003-000000000008': '/scores/holy-forever.pdf',
+  '00000000-0000-0000-0003-000000000011': '/scores/joy-to-the-world.pdf',
 };
+const firstNoelId = '00000000-0000-0000-0003-000000000006';
+const praiseId = '00000000-0000-0000-0003-000000000005';
 
 export default function SongPage() {
   const { id } = useParams<{ id: string }>();
@@ -124,6 +130,17 @@ export default function SongPage() {
           </>
         )}
       </div>
+
+      {showingScore && id === firstNoelId && (
+        <p className="card text-sm">
+          Sing verses 1, 2, 3, and 5, with the refrain after each verse. Skip verse 4.
+        </p>
+      )}
+      {showingScore && id === praiseId && scoreUrl === bundledScores[praiseId] && (
+        <p className="card text-sm">
+          The score is in D major; the lyrics and chords are in A major by default.
+        </p>
+      )}
 
       {showingScore ? (
         scoreIsImage ? (
